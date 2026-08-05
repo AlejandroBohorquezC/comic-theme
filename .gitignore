@@ -1,0 +1,23 @@
+# dependencies
+/node_modules
+
+# production build output - assets are committed as dist assets for the theme
+/assets/dist
+
+# logs
+*.log
+npm-debug.log*
+
+# internal development docs (not published to the theme repository)
+/docs
+
+# environment / secrets
+.env
+.env.local
+
+# os / editor
+.DS_Store
+Thumbs.db
+*.swp
+.idea/
+.vscode/

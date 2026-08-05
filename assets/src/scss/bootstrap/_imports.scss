@@ -1,0 +1,44 @@
+// =========================================================
+// Comic Theme — Bootstrap Imports
+//
+// Imports only the required Bootstrap modules using the
+// officially documented Sass import order. Theme values are
+// applied via _configuration.scss after Bootstrap's defaults.
+// =========================================================
+
+// 1. Bootstrap foundations
+@import "bootstrap/scss/functions";
+@import "bootstrap/scss/variables";
+@import "bootstrap/scss/variables-dark";
+@import "bootstrap/scss/maps";
+@import "bootstrap/scss/mixins";
+@import "bootstrap/scss/utilities";
+
+// 2. Theme overrides
+@import "bootstrap/_configuration";
+
+// 3. Core / layout
+@import "bootstrap/scss/root";
+@import "bootstrap/scss/reboot";
+@import "bootstrap/scss/type";
+@import "bootstrap/scss/images";
+@import "bootstrap/scss/containers";
+@import "bootstrap/scss/grid";
+
+// 4. Components (required set)
+@import "bootstrap/scss/forms";
+@import "bootstrap/scss/buttons";
+@import "bootstrap/scss/transitions";
+@import "bootstrap/scss/dropdown";
+@import "bootstrap/scss/navbar";
+@import "bootstrap/scss/card";
+@import "bootstrap/scss/accordion";
+@import "bootstrap/scss/breadcrumb";
+@import "bootstrap/scss/pagination";
+@import "bootstrap/scss/modal";
+@import "bootstrap/scss/carousel";
+@import "bootstrap/scss/offcanvas";
+
+// 5. Helpers / utilities API
+@import "bootstrap/scss/helpers";
+@import "bootstrap/scss/utilities/api";

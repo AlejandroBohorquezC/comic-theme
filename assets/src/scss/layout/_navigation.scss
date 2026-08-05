@@ -1,0 +1,94 @@
+// =========================================================
+// Comic Theme — Navigation layout
+// =========================================================
+
+@import 'abstracts/tokens';
+@import 'abstracts/variables';
+@import 'abstracts/mixins';
+
+.site-nav__list {
+  display: flex;
+  align-items: center;
+  gap: $ct-space-lg;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.site-nav__link {
+  position: relative;
+  display: inline-block;
+  padding: $ct-space-xs 0;
+  font-family: $ct-font-display;
+  font-size: $ct-font-size-sm;
+  font-weight: $ct-font-weight-black;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: $ct-color-foreground;
+  text-decoration: none;
+
+  &::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: -2px;
+    width: 0;
+    height: $ct-border-width;
+    background-color: $ct-color-primary;
+    transition: width $ct-duration-fast $ct-ease-out;
+  }
+
+  &:hover,
+  &.current-menu-item,
+  &.is-current {
+    color: $ct-color-primary;
+
+    &::after {
+      width: 100%;
+    }
+  }
+
+  &:focus-visible {
+    @include ct-focus-ring;
+  }
+}
+
+// ---------------------------------------------------------
+// Mobile offcanvas navigation
+// ---------------------------------------------------------
+.mobile-nav {
+  .wp-block-navigation__container {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: $ct-space-sm;
+    width: 100%;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .wp-block-navigation-item {
+    width: 100%;
+  }
+
+  .wp-block-navigation-item__content {
+    display: block;
+    width: 100%;
+    padding: $ct-space-sm $ct-space-md;
+    font-family: $ct-font-display;
+    font-weight: $ct-font-weight-black;
+    text-transform: uppercase;
+    color: $ct-color-foreground;
+    text-decoration: none;
+
+    &:hover {
+      color: $ct-color-primary;
+      background-color: $ct-color-muted;
+    }
+
+    &:focus-visible {
+      @include ct-focus-ring;
+    }
+  }
+}

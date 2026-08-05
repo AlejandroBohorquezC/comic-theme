@@ -1,0 +1,46 @@
+// =========================================================
+// Comic Theme — Sidebar layout
+// =========================================================
+
+@import 'abstracts/tokens';
+@import 'abstracts/variables';
+@import 'abstracts/mixins';
+
+.site-sidebar {
+  @include ct-panel-outline;
+  background-color: $ct-color-muted;
+  padding: $ct-space-md;
+
+  &__widget {
+    margin-bottom: $ct-space-lg;
+
+    &:last-child {
+      margin-bottom: 0;
+    }
+  }
+
+  &__title,
+  .wp-block-heading {
+    margin: 0 0 $ct-space-sm;
+    font-size: $ct-font-size-md;
+  }
+
+  .wp-block-categories,
+  .wp-block-tag-cloud {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .wp-block-categories li {
+    margin-bottom: $ct-space-xs;
+  }
+
+  a {
+    text-decoration: none;
+
+    &:hover {
+      color: $ct-color-tertiary;
+    }
+  }
+}

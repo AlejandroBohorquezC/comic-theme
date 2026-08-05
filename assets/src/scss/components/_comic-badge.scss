@@ -1,0 +1,41 @@
+// =========================================================
+// Comic Theme — Badge
+// =========================================================
+
+@import 'abstracts/tokens';
+@import 'abstracts/variables';
+@import 'abstracts/mixins';
+
+.comic-badge {
+  display: inline-block;
+  padding: 2px $ct-space-sm;
+  font-family: $ct-font-display;
+  font-size: $ct-font-size-sm;
+  font-weight: $ct-font-weight-black;
+  line-height: 1.4;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: $ct-text-on-primary;
+  background-color: $ct-color-primary;
+  border: 2px solid $ct-border-color;
+  border-radius: $ct-border-radius-sm;
+
+  &--secondary {
+    color: $ct-text-on-secondary;
+    background-color: $ct-color-secondary;
+  }
+
+  &--tertiary {
+    color: $ct-text-on-tertiary;
+    background-color: $ct-color-tertiary;
+  }
+
+  &--outline {
+    color: $ct-color-foreground;
+    background-color: transparent;
+  }
+
+  &--burst {
+    transform: rotate(-3deg);
+  }
+}

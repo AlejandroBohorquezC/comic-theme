@@ -1,0 +1,26 @@
+// =========================================================
+// Comic Theme — Halftone effect
+// =========================================================
+
+@import 'abstracts/tokens';
+@import 'abstracts/mixins';
+
+.ct-halftone {
+  @include ct-halftone;
+
+  &--primary {
+    @include ct-halftone($ct-color-primary, 12px, 0.22);
+  }
+
+  &--secondary {
+    @include ct-halftone($ct-color-secondary, 16px, 0.3);
+  }
+
+  &--dark {
+    @include ct-halftone($ct-color-inverse, 14px, 0.14);
+  }
+
+  &--large {
+    @include ct-halftone($ct-color-foreground, 22px, 0.12);
+  }
+}

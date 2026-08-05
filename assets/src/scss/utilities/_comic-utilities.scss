@@ -1,0 +1,52 @@
+// =========================================================
+// Comic Theme — Utilities
+// =========================================================
+
+@import 'abstracts/tokens';
+@import 'abstracts/mixins';
+
+// ---------------------------------------------------------
+// Layout helpers
+// ---------------------------------------------------------
+.ct-container {
+  width: 100%;
+  max-width: $ct-container-max;
+  margin-inline: auto;
+  padding-inline: $ct-gutter;
+}
+
+.ct-stack {
+  display: flex;
+  flex-direction: column;
+  gap: $ct-space-md;
+}
+
+.ct-wrap {
+  display: flex;
+  flex-wrap: wrap;
+  gap: $ct-space-sm;
+  align-items: center;
+}
+
+// ---------------------------------------------------------
+// Text helpers
+// ---------------------------------------------------------
+.ct-uppercase {
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.ct-balance {
+  text-wrap: balance;
+}
+
+// ---------------------------------------------------------
+// Misc
+// ---------------------------------------------------------
+.ct-no-scrollbar {
+  scrollbar-width: none;
+
+  &::-webkit-scrollbar {
+    display: none;
+  }
+}

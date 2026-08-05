@@ -1,0 +1,63 @@
+// =========================================================
+// Comic Theme — Search
+// =========================================================
+
+@import 'abstracts/tokens';
+@import 'abstracts/variables';
+@import 'abstracts/mixins';
+
+.comic-search {
+  display: flex;
+  max-width: 34rem;
+
+  &__field {
+    flex: 1 1 auto;
+    min-width: 0;
+    padding: $ct-space-sm $ct-space-md;
+    font-family: $ct-font-body;
+    font-size: $ct-font-size-md;
+    color: $ct-color-foreground;
+    background-color: $ct-color-background;
+    border: $ct-border-width solid $ct-border-color;
+    border-right: 0;
+    border-radius: $ct-border-radius;
+
+    &::placeholder {
+      color: color-mix(in srgb, $ct-color-foreground 55%, transparent);
+    }
+
+    &:focus {
+      outline: none;
+    }
+
+    &:focus-visible {
+      @include ct-focus-ring;
+      z-index: 1;
+    }
+  }
+
+  &__submit {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: $ct-space-sm $ct-space-md;
+    padding-inline-start: $ct-space-md;
+    font-family: $ct-font-display;
+    font-size: $ct-font-size-md;
+    font-weight: $ct-font-weight-black;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: $ct-text-on-primary;
+    background-color: $ct-color-primary;
+    border: $ct-border-width solid $ct-border-color;
+    border-left: 0;
+    border-radius: $ct-border-radius;
+    cursor: pointer;
+    transition: background-color $ct-duration-fast $ct-ease-out;
+
+    &:focus-visible {
+      @include ct-focus-ring;
+      z-index: 1;
+    }
+  }
+}

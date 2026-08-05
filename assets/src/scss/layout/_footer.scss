@@ -1,0 +1,70 @@
+// =========================================================
+// Comic Theme — Footer layout
+// =========================================================
+
+@import 'abstracts/tokens';
+@import 'abstracts/variables';
+@import 'abstracts/mixins';
+
+.site-footer {
+  margin-top: $ct-space-3xl;
+  padding-block: $ct-space-xl;
+  background-color: $ct-color-foreground;
+  color: $ct-color-inverse;
+  border-top: $ct-border-width-thick solid $ct-color-primary;
+
+  &__inner {
+    display: grid;
+    gap: $ct-space-xl;
+
+    @include ct-media('md') {
+      grid-template-columns: 2fr 1fr 1fr;
+    }
+  }
+
+  &__title {
+    margin: 0 0 $ct-space-sm;
+    font-size: $ct-font-size-lg;
+    color: $ct-color-inverse;
+
+    a {
+      color: $ct-color-inverse;
+      text-decoration: none;
+
+      &:hover {
+        color: $ct-color-secondary;
+      }
+    }
+  }
+
+  &__nav-list {
+    display: flex;
+    flex-direction: column;
+    gap: $ct-space-sm;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  &__nav-link {
+    color: $ct-color-muted;
+    text-decoration: none;
+
+    &:hover {
+      color: $ct-color-secondary;
+    }
+
+    &:focus-visible {
+      @include ct-focus-ring($ct-color-secondary);
+    }
+  }
+
+  &__legal {
+    margin-top: $ct-space-xl;
+    padding-top: $ct-space-md;
+    border-top: 1px solid color-mix(in srgb, $ct-color-inverse 20%, transparent);
+    font-size: $ct-font-size-sm;
+    color: color-mix(in srgb, $ct-color-inverse 70%, transparent);
+    text-align: center;
+  }
+}

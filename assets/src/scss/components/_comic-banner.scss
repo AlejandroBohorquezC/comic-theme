@@ -1,0 +1,54 @@
+// =========================================================
+// Comic Theme — Comic Banner
+// =========================================================
+
+@import 'abstracts/tokens';
+@import 'abstracts/variables';
+@import 'abstracts/mixins';
+
+.comic-banner {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: $ct-space-md;
+  padding: $ct-space-xl $ct-space-lg;
+  background-color: $ct-color-muted;
+  @include ct-panel-outline;
+
+  &--primary {
+    background-color: $ct-color-primary;
+    color: $ct-text-on-primary;
+  }
+
+  &--secondary {
+    background-color: $ct-color-secondary;
+    color: $ct-text-on-secondary;
+  }
+
+  &--dark {
+    background-color: $ct-color-foreground;
+    color: $ct-color-inverse;
+  }
+
+  &--split {
+    @include ct-media('md') {
+      flex-direction: row;
+      align-items: center;
+
+      > * + * {
+        margin-left: $ct-space-xl;
+      }
+    }
+  }
+
+  &__title,
+  &__text {
+    margin: 0;
+  }
+
+  &__actions {
+    display: inline-flex;
+    flex-wrap: wrap;
+    gap: $ct-space-sm;
+  }
+}

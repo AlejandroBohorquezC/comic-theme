@@ -1,0 +1,37 @@
+// =========================================================
+// Comic Theme — Impact effect
+// =========================================================
+
+@import 'abstracts/tokens';
+
+.ct-impact {
+  position: relative;
+  overflow: hidden;
+
+  &--flash::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(
+      circle at center,
+      color-mix(in srgb, var(--wp--preset--color--secondary, #FCD116) 85%, transparent),
+      transparent 70%
+    );
+    opacity: 0;
+    pointer-events: none;
+    animation: ct-impact-flash $ct-duration-base $ct-ease-out both;
+  }
+}
+
+// Onomatopoeia burst text used in high-impact sections.
+.ct-onomatopoeia {
+  font-family: $ct-font-display;
+  font-size: $ct-font-size-2xl;
+  font-weight: $ct-font-weight-black;
+  line-height: 0.9;
+  text-transform: uppercase;
+  color: $ct-color-primary;
+  -webkit-text-stroke: $ct-border-width $ct-border-color;
+  text-shadow: $ct-shadow-offset $ct-shadow-offset 0 $ct-shadow-color;
+  user-select: none;
+}

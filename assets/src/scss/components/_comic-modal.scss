@@ -1,0 +1,53 @@
+// =========================================================
+// Comic Theme — Comic Modal
+//
+// Visual identity for Bootstrap's modal component.
+// Functional classes are imported in Phase 04.
+// =========================================================
+
+@import 'abstracts/tokens';
+@import 'abstracts/mixins';
+
+.comic-modal {
+  &__dialog {
+    @include ct-panel-outline;
+    background-color: $ct-color-background;
+    @include ct-offset-shadow($ct-shadow-offset-lg);
+  }
+
+  &__header,
+  &__body,
+  &__footer {
+    padding: $ct-space-md $ct-space-lg;
+  }
+
+  &__header {
+    border-bottom: 3px solid $ct-border-color;
+  }
+
+  &__footer {
+    border-top: 3px solid $ct-border-color;
+  }
+
+  &__title {
+    margin: 0;
+  }
+
+  &__close {
+    background: transparent;
+    border: 0;
+    font-size: $ct-font-size-xl;
+    line-height: 1;
+    cursor: pointer;
+    color: $ct-color-foreground;
+
+    &:focus-visible {
+      @include ct-focus-ring;
+    }
+  }
+}
+
+// Backdrop keeps bootstrap structural class, theme colors it.
+.comic-modal-backdrop {
+  background-color: color-mix(in srgb, var(--wp--preset--color--foreground, #111111) 60%, transparent);
+}

@@ -1,0 +1,66 @@
+// =========================================================
+// Comic Theme — Main stylesheet
+//
+// Layer order (per ADR / CSS architecture):
+//   Tokens -> Bootstrap -> Base -> Layout -> Components -> Effects -> Utilities
+// Bootstrap is imported first so the theme layers cascade above it
+// with equal or higher relevance, avoiding specificity fights.
+// =========================================================
+
+// ---------------------------------------------------------
+// 1. Tokens / abstracts (globally available via @import)
+// ---------------------------------------------------------
+@import "abstracts/tokens";
+@import "abstracts/variables";
+@import "abstracts/functions";
+@import "abstracts/mixins";
+
+// ---------------------------------------------------------
+// 2. Bootstrap (Phase 04)
+// ---------------------------------------------------------
+@import "bootstrap/imports";
+
+// ---------------------------------------------------------
+// 3. Base
+// ---------------------------------------------------------
+@import "base/base";
+@import "base/typography";
+@import "base/accessibility";
+@import "base/animations";
+
+// ---------------------------------------------------------
+// 4. Layout (Phase 05) — header, navigation, footer, sidebar
+// ---------------------------------------------------------
+@import "layout/header";
+@import "layout/navigation";
+@import "layout/footer";
+@import "layout/sidebar";
+@import "layout/listing";
+
+// ---------------------------------------------------------
+// 5. Components
+// ---------------------------------------------------------
+@import "components/comic-button";
+@import "components/comic-card";
+@import "components/comic-banner";
+@import "components/comic-carousel";
+@import "components/comic-accordion";
+@import "components/comic-modal";
+@import "components/comic-badge";
+@import "components/speech-bubble";
+@import "components/search";
+@import "components/comic-patterns";
+
+// ---------------------------------------------------------
+// 6. Effects
+// ---------------------------------------------------------
+@import "effects/halftone";
+@import "effects/speed-lines";
+@import "effects/wind";
+@import "effects/impact";
+@import "effects/comic-panels";
+
+// ---------------------------------------------------------
+// 7. Utilities
+// ---------------------------------------------------------
+@import "utilities/comic-utilities";

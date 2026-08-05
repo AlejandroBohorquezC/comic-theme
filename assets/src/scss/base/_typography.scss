@@ -1,0 +1,78 @@
+// =========================================================
+// Comic Theme — Typography base
+// =========================================================
+
+@import 'abstracts/tokens';
+@import 'abstracts/mixins';
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  margin-top: 0;
+  margin-bottom: $ct-space-md;
+  font-family: $ct-font-display;
+  font-weight: $ct-font-weight-black;
+  line-height: $ct-line-height-tight;
+  text-transform: uppercase;
+  letter-spacing: 0.01em;
+  color: $ct-color-foreground;
+}
+
+h1 { font-size: $ct-font-size-2xl; }
+h2 { font-size: $ct-font-size-xl; }
+h3 { font-size: $ct-font-size-lg; }
+h4 { font-size: $ct-font-size-md; }
+h5 { font-size: $ct-font-size-md; }
+h6 { font-size: $ct-font-size-md; }
+
+p {
+  margin-top: 0;
+  margin-bottom: $ct-space-md;
+}
+
+a {
+  color: $ct-color-primary;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 3px;
+
+  &:hover,
+  &:focus {
+    color: $ct-color-tertiary;
+  }
+
+  &:focus-visible {
+    @include ct-focus-ring;
+  }
+}
+
+strong,
+b { font-weight: $ct-font-weight-bold; }
+
+// ---------------------------------------------------------
+// Utility text classes used by patterns/components
+// ---------------------------------------------------------
+.ct-eyebrow {
+  display: inline-block;
+  margin-bottom: $ct-space-sm;
+  font-family: $ct-font-display;
+  font-size: $ct-font-size-sm;
+  font-weight: $ct-font-weight-black;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: $ct-color-primary;
+}
+
+.ct-overline {
+  &::before {
+    content: "";
+    display: inline-block;
+    width: 1.5em;
+    height: $ct-border-width;
+    margin-right: $ct-space-sm;
+    vertical-align: middle;
+    background: currentColor;
+  }
+}

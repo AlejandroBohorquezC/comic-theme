@@ -1,0 +1,66 @@
+// =========================================================
+// Comic Theme — Animation keyframes and motion tiers
+//
+// Level 1 — Subtle:  buttons, cards, links, images, nav
+// Level 2 — Emphasis: hero, banners, CTA, featured headings
+// Level 3 — High Impact: carousels, accordions, modals
+// =========================================================
+
+@import 'abstracts/tokens';
+
+// ---------------------------------------------------------
+// Keyframes
+// ---------------------------------------------------------
+@keyframes ct-bounce-in {
+  0%   { transform: scale(0.6); opacity: 0; }
+  60%  { transform: scale(1.08); }
+  100% { transform: scale(1); opacity: 1; }
+}
+
+@keyframes ct-pop {
+  0%   { transform: scale(1); }
+  50%  { transform: scale(1.12); }
+  100% { transform: scale(1); }
+}
+
+@keyframes ct-wind-trail {
+  0%   { transform: translateX(-120%); opacity: 0; }
+  30%  { opacity: 1; }
+  70%  { transform: translateX(120%); opacity: 1; }
+  100% { transform: translateX(140%); opacity: 0; }
+}
+
+@keyframes ct-speed-fade {
+  0%   { opacity: 0; }
+  30%  { opacity: 1; }
+  70%  { opacity: 1; }
+  100% { opacity: 0; }
+}
+
+@keyframes ct-impact-flash {
+  0%   { opacity: 0.85; }
+  100% { opacity: 0; }
+}
+
+// ---------------------------------------------------------
+// Level 1 helpers
+// ---------------------------------------------------------
+.ct-anim-subtle {
+  transition: transform $ct-duration-base $ct-ease-out,
+              opacity $ct-duration-base $ct-ease-out,
+              box-shadow $ct-duration-base $ct-ease-out;
+}
+
+// ---------------------------------------------------------
+// Level 2 helpers
+// ---------------------------------------------------------
+.ct-anim-emphasis {
+  animation: ct-bounce-in $ct-duration-slow $ct-ease-out both;
+}
+
+// ---------------------------------------------------------
+// Level 3 helpers
+// ---------------------------------------------------------
+.ct-anim-impact {
+  animation: ct-pop $ct-duration-base $ct-ease-out both;
+}

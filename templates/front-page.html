@@ -1,0 +1,279 @@
+<!-- wp:template-part {"slug":"header","area":"header"} /-->
+
+<!-- wp:group {"tagName":"main","layout":{"type":"constrained"}} -->
+<main class="wp-block-group site-main">
+
+	<!-- wp:group {"tagName":"section","className":"comic-hero","layout":{"type":"constrained"}} -->
+	<section class="wp-block-group comic-hero">
+		<!-- wp:group {"className":"comic-hero__grid","layout":{"type":"default"}} -->
+		<div class="wp-block-group comic-hero__grid">
+			<!-- wp:group {"className":"comic-hero__content","layout":{"type":"default"}} -->
+			<div class="wp-block-group comic-hero__content">
+				<!-- wp:paragraph {"className":"ct-eyebrow","fontSize":"small"} -->
+				<p class="ct-eyebrow has-small-font-size">New Releases Weekly</p>
+				<!-- /wp:paragraph -->
+
+				<!-- wp:heading {"level":1,"className":"comic-hero__title"} -->
+				<h1 class="wp-block-heading comic-hero__title">Step Into Your Next Adventure</h1>
+				<!-- /wp:heading -->
+
+				<!-- wp:paragraph {"className":"comic-hero__description","fontSize":"large"} -->
+				<p class="comic-hero__description has-large-font-size">Bold stories, sharp panels, and a classic comic spirit — all in one place.</p>
+				<!-- /wp:paragraph -->
+
+				<!-- wp:buttons {"className":"comic-hero__actions"} -->
+				<div class="wp-block-buttons comic-hero__actions">
+					<!-- wp:button {"className":"comic-button comic-button--impact"} -->
+					<div class="wp-block-button"><a class="wp-block-button__link wp-element-button comic-button comic-button--impact">Start Reading</a></div>
+					<!-- /wp:button -->
+
+					<!-- wp:button {"className":"comic-button comic-button--outline"} -->
+					<div class="wp-block-button"><a class="wp-block-button__link wp-element-button comic-button comic-button--outline">Learn More</a></div>
+					<!-- /wp:button -->
+				</div>
+				<!-- /wp:buttons -->
+			</div>
+			<!-- /wp:group -->
+
+			<!-- wp:group {"className":"comic-hero__visual ct-panel","layout":{"type":"default"}} -->
+			<div class="wp-block-group comic-hero__visual ct-panel">
+				<!-- wp:image {"sizeSlug":"large","className":"comic-hero__image"} -->
+				<figure class="wp-block-image comic-hero__image"><img src="https://placehold.co/1200x900" alt="Featured comic cover art" /></figure>
+				<!-- /wp:image -->
+			</div>
+			<!-- /wp:group -->
+		</div>
+		<!-- /wp:group -->
+	</section>
+	<!-- /wp:group -->
+
+	<!-- wp:group {"tagName":"section","className":"comic-carousel comic-carousel--hero","layout":{"type":"default"}} -->
+	<section class="wp-block-group comic-carousel comic-carousel--hero">
+		<!-- wp:html -->
+		<div id="featuredCarousel" class="carousel slide" data-bs-ride="carousel" data-ct-carousel-effects>
+		  <div class="carousel-indicators">
+			<button type="button" data-bs-target="#featuredCarousel" data-bs-slide-to="0" class="active" aria-current="true" aria-label="Slide 1"></button>
+			<button type="button" data-bs-target="#featuredCarousel" data-bs-slide-to="1" aria-label="Slide 2"></button>
+			<button type="button" data-bs-target="#featuredCarousel" data-bs-slide-to="2" aria-label="Slide 3"></button>
+		  </div>
+		  <div class="carousel-inner">
+			<div class="carousel-item active">
+			  <img src="https://placehold.co/1600x800/111111/FFFFFF" class="d-block w-100" alt="Featured story cover one" />
+			  <div class="carousel-caption">
+				<h3>Issue of the Month</h3>
+				<p>A featured story placeholder. Edit each slide inside the pattern.</p>
+			  </div>
+			</div>
+			<div class="carousel-item">
+			  <img src="https://placehold.co/1600x800/2266E0/FFFFFF" class="d-block w-100" alt="Featured story cover two" />
+			  <div class="carousel-caption">
+				<h3>Behind The Ink</h3>
+				<p>Another featured story placeholder ready for your content.</p>
+			  </div>
+			</div>
+			<div class="carousel-item">
+			  <img src="https://placehold.co/1600x800/E03428/FFFFFF" class="d-block w-100" alt="Featured story cover three" />
+			  <div class="carousel-caption">
+				<h3>Reader Favourites</h3>
+				<p>A third featured story placeholder.</p>
+			  </div>
+			</div>
+		  </div>
+		  <button class="carousel-control-prev" type="button" data-bs-target="#featuredCarousel" data-bs-slide="prev">
+			<span class="carousel-control-prev-icon" aria-hidden="true"></span>
+			<span class="visually-hidden">Previous</span>
+		  </button>
+		  <button class="carousel-control-next" type="button" data-bs-target="#featuredCarousel" data-bs-slide="next">
+			<span class="carousel-control-next-icon" aria-hidden="true"></span>
+			<span class="visually-hidden">Next</span>
+		  </button>
+		</div>
+		<!-- /wp:html -->
+	</section>
+	<!-- /wp:group -->
+
+	<!-- wp:group {"tagName":"section","className":"comic-carousel comic-carousel--cards","layout":{"type":"constrained"}} -->
+	<section class="wp-block-group comic-carousel comic-carousel--cards">
+		<!-- wp:group {"className":"card-carousel__header","layout":{"type":"default"}} -->
+		<div class="wp-block-group card-carousel__header">
+			<!-- wp:paragraph {"className":"ct-eyebrow","fontSize":"small"} -->
+			<p class="ct-eyebrow has-small-font-size">Keep Browsing</p>
+			<!-- /wp:paragraph -->
+			<!-- wp:heading {"level":2} -->
+			<h2 class="wp-block-heading">Recommended Reading</h2>
+			<!-- /wp:heading -->
+		</div>
+		<!-- /wp:group -->
+
+		<!-- wp:html -->
+		<div id="comicCardCarousel" class="card-carousel__stage carousel slide" data-bs-ride="carousel" data-ct-carousel-effects data-ct-card-carousel>
+		  <div class="card-carousel__indicators carousel-indicators">
+			<button type="button" data-bs-target="#comicCardCarousel" data-bs-slide-to="0" class="active" aria-current="true" aria-label="Slide 1"></button>
+			<button type="button" data-bs-target="#comicCardCarousel" data-bs-slide-to="1" aria-label="Slide 2"></button>
+			<button type="button" data-bs-target="#comicCardCarousel" data-bs-slide-to="2" aria-label="Slide 3"></button>
+		  </div>
+		  <div class="card-carousel__viewport carousel-inner">
+			<div class="card-carousel__slide carousel-item active">
+			  <div class="card-carousel__grid">
+				<div class="comic-card comic-card--muted">
+				  <div class="comic-card__image comic-card__image--fill"><img src="https://placehold.co/600x400" alt="Recommended issue cover one" /></div>
+				  <h3 class="comic-card__title">The First Adventure</h3>
+				  <p class="comic-card__body">Where every story begins — a perfect entry point for new readers.</p>
+				</div>
+				<div class="comic-card comic-card--muted">
+				  <div class="comic-card__image comic-card__image--fill"><img src="https://placehold.co/600x400" alt="Recommended issue cover two" /></div>
+				  <h3 class="comic-card__title">Panels of Glory</h3>
+				  <p class="comic-card__body">A rapid-fire collection of one-panel gags and sharp one-liners.</p>
+				</div>
+				<div class="comic-card comic-card--muted">
+				  <div class="comic-card__image comic-card__image--fill"><img src="https://placehold.co/600x400" alt="Recommended issue cover three" /></div>
+				  <h3 class="comic-card__title">Ink Horizon</h3>
+				  <p class="comic-card__body">A cinematic noir story told in bold lines and deep shadows.</p>
+				</div>
+			  </div>
+			</div>
+			<div class="card-carousel__slide carousel-item">
+			  <div class="card-carousel__grid">
+				<div class="comic-card comic-card--muted">
+				  <div class="comic-card__image comic-card__image--fill"><img src="https://placehold.co/600x400" alt="Recommended issue cover four" /></div>
+				  <h3 class="comic-card__title">Hero Academy</h3>
+				  <p class="comic-card__body">Training montages and friendly rivalries in comic-book form.</p>
+				</div>
+				<div class="comic-card comic-card--muted">
+				  <div class="comic-card__image comic-card__image--fill"><img src="https://placehold.co/600x400" alt="Recommended issue cover five" /></div>
+				  <h3 class="comic-card__title">Static Shockwaves</h3>
+				  <p class="comic-card__body">Sound effects and onomatopoeia taken to their logical extreme.</p>
+				</div>
+				<div class="comic-card comic-card--muted">
+				  <div class="comic-card__image comic-card__image--fill"><img src="https://placehold.co/600x400" alt="Recommended issue cover six" /></div>
+				  <h3 class="comic-card__title">The Underdog</h3>
+				  <p class="comic-card__body">A feel-good comeback story with a classic underdog arc.</p>
+				</div>
+			  </div>
+			</div>
+			<div class="card-carousel__slide carousel-item">
+			  <div class="card-carousel__grid">
+				<div class="comic-card comic-card--muted">
+				  <div class="comic-card__image comic-card__image--fill"><img src="https://placehold.co/600x400" alt="Recommended issue cover seven" /></div>
+				  <h3 class="comic-card__title">Midnight Press</h3>
+				  <p class="comic-card__body">Breaking news from inside the comic industry, one panel at a time.</p>
+				</div>
+				<div class="comic-card comic-card--muted">
+				  <div class="comic-card__image comic-card__image--fill"><img src="https://placehold.co/600x400" alt="Recommended issue cover eight" /></div>
+				  <h3 class="comic-card__title">Yellow Pages</h3>
+				  <p class="comic-card__body">A vibrant anthology of short, punchy one-page adventures.</p>
+				</div>
+				<div class="comic-card comic-card--muted">
+				  <div class="comic-card__image comic-card__image--fill"><img src="https://placehold.co/600x400" alt="Recommended issue cover nine" /></div>
+				  <h3 class="comic-card__title">Zero Hour</h3>
+				  <p class="comic-card__body">A ticking-clock thriller told across nine tight pages.</p>
+				</div>
+			  </div>
+			</div>
+		  </div>
+		  <button class="carousel-control-prev" type="button" data-bs-target="#comicCardCarousel" data-bs-slide="prev">
+			<span class="carousel-control-prev-icon" aria-hidden="true"></span>
+			<span class="visually-hidden">Previous</span>
+		  </button>
+		  <button class="carousel-control-next" type="button" data-bs-target="#comicCardCarousel" data-bs-slide="next">
+			<span class="carousel-control-next-icon" aria-hidden="true"></span>
+			<span class="visually-hidden">Next</span>
+		  </button>
+		</div>
+		<!-- /wp:html -->
+	</section>
+	<!-- /wp:group -->
+
+	<!-- wp:group {"tagName":"section","className":"latest-posts-grid","layout":{"type":"constrained"}} -->
+	<section class="wp-block-group latest-posts-grid">
+		<!-- wp:group {"className":"latest-posts-grid__header","layout":{"type":"default"}} -->
+		<div class="wp-block-group latest-posts-grid__header">
+			<!-- wp:paragraph {"className":"ct-eyebrow","fontSize":"small"} -->
+			<p class="ct-eyebrow has-small-font-size">Fresh Off The Press</p>
+			<!-- /wp:paragraph -->
+
+			<!-- wp:heading {"level":2} -->
+			<h2 class="wp-block-heading">Latest Posts</h2>
+			<!-- /wp:heading -->
+		</div>
+		<!-- /wp:group -->
+
+		<!-- wp:query {"queryId":1,"query":{"perPage":6,"pages":0,"offset":0,"postType":"post","order":"desc","orderBy":"date","inherit":false},"className":"latest-posts-grid__query"} -->
+		<div class="wp-block-query latest-posts-grid__query">
+			<!-- wp:post-template {"layout":{"type":"grid","columnCount":3}} -->
+				<!-- wp:group {"className":"comic-card","layout":{"type":"default"}} -->
+				<div class="wp-block-group comic-card">
+					<!-- wp:post-featured-image {"isLink":true,"className":"comic-card__image comic-card__image--fill"} /-->
+					<!-- wp:post-title {"level":3,"isLink":true,"className":"comic-card__title"} /-->
+					<!-- wp:post-excerpt {"moreText":"","className":"comic-card__body"} /-->
+					<!-- wp:post-date {"format":"M j, Y","fontSize":"small","className":"comic-card__date"} /-->
+				</div>
+				<!-- /wp:group -->
+			<!-- /wp:post-template -->
+
+			<!-- wp:query-no-results -->
+			<!-- wp:paragraph -->
+			<p>No posts found. Check back soon.</p>
+			<!-- /wp:paragraph -->
+			<!-- /wp:query-no-results -->
+		</div>
+		<!-- /wp:query -->
+	</section>
+	<!-- /wp:group -->
+
+	<!-- wp:group {"tagName":"section","className":"comic-banner comic-banner--primary comic-banner--split ct-panel ct-panel--shadow","layout":{"type":"constrained"}} -->
+	<section class="wp-block-group comic-banner comic-banner--primary comic-banner--split ct-panel ct-panel--shadow">
+		<!-- wp:paragraph {"className":"ct-onomatopoeia"} -->
+		<p class="ct-onomatopoeia">Pow!</p>
+		<!-- /wp:paragraph -->
+
+		<!-- wp:group {"className":"comic-banner__content","layout":{"type":"default"}} -->
+		<div class="wp-block-group comic-banner__content">
+			<!-- wp:heading {"level":2} -->
+			<h2 class="wp-block-heading">Big News Hits Hard</h2>
+			<!-- /wp:heading -->
+
+			<!-- wp:paragraph {"className":"comic-banner__text"} -->
+			<p class="comic-banner__text">Season one is complete. Pick up where you left off or jump straight into the action.</p>
+			<!-- /wp:paragraph -->
+
+			<!-- wp:buttons {"className":"comic-banner__actions"} -->
+			<div class="wp-block-buttons comic-banner__actions">
+				<!-- wp:button {"className":"comic-button comic-button--outline"} -->
+				<div class="wp-block-button"><a class="wp-block-button__link wp-element-button comic-button comic-button--outline">Read the Story</a></div>
+				<!-- /wp:button -->
+			</div>
+			<!-- /wp:buttons -->
+		</div>
+		<!-- /wp:group -->
+	</section>
+	<!-- /wp:group -->
+
+	<!-- wp:group {"tagName":"section","className":"comic-cta ct-panel ct-panel--shadow","layout":{"type":"constrained"}} -->
+	<section class="wp-block-group comic-cta ct-panel ct-panel--shadow">
+		<!-- wp:group {"className":"comic-cta__inner comic-banner--secondary","layout":{"type":"default"}} -->
+		<div class="wp-block-group comic-cta__inner comic-banner--secondary">
+			<!-- wp:heading {"textAlign":"center","level":2} -->
+			<h2 class="wp-block-heading has-text-align-center">Ready To Jump In?</h2>
+			<!-- /wp:heading -->
+
+			<!-- wp:paragraph {"align":"center"} -->
+			<p class="has-text-align-center">Join thousands of readers building a new comic universe, panel by panel.</p>
+			<!-- /wp:paragraph -->
+
+			<!-- wp:buttons {"layout":{"type":"flex","justifyContent":"center"},"className":"comic-cta__actions"} -->
+			<div class="wp-block-buttons comic-cta__actions">
+				<!-- wp:button {"className":"comic-button comic-button--impact"} -->
+				<div class="wp-block-button"><a class="wp-block-button__link wp-element-button comic-button comic-button--impact">Get Started Free</a></div>
+				<!-- /wp:button -->
+			</div>
+			<!-- /wp:buttons -->
+		</div>
+		<!-- /wp:group -->
+	</section>
+	<!-- /wp:group -->
+
+</main>
+<!-- /wp:group -->
+
+<!-- wp:template-part {"slug":"footer","area":"footer"} /-->

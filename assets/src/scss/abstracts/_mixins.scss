@@ -1,0 +1,105 @@
+// =========================================================
+// Comic Theme — Mixins
+// =========================================================
+
+@use 'sass:map';
+@use 'sass:math';
+
+@import 'abstracts/tokens';
+@import 'abstracts/variables';
+@import 'abstracts/functions';
+
+// ---------------------------------------------------------
+// Focus ring — visible, comic-style focus indicator.
+// ---------------------------------------------------------
+@mixin ct-focus-ring($color: $ct-color-tertiary) {
+  outline: 3px solid $color;
+  outline-offset: 3px;
+}
+
+// ---------------------------------------------------------
+// Offset comic shadow — the classic "pop" hard shadow.
+// ---------------------------------------------------------
+@mixin ct-offset-shadow($offset: $ct-shadow-offset, $color: $ct-shadow-color) {
+  box-shadow: $offset $offset 0 0 $color;
+}
+
+// ---------------------------------------------------------
+// Outline panel — thick comic border.
+// ---------------------------------------------------------
+@mixin ct-panel-outline($width: $ct-border-width, $color: $ct-border-color) {
+  border: $width solid $color;
+  border-radius: $ct-border-radius;
+}
+
+// ---------------------------------------------------------
+// Responsive helper using the tokenized breakpoint map.
+// ---------------------------------------------------------
+@mixin ct-media($name) {
+  $bp: map.get($ct-breakpoints, $name);
+
+  @if $bp == null {
+    @error "Unknown breakpoint `#{$name}`.";
+  }
+
+  @media (min-width: $bp) {
+    @content;
+  }
+}
+
+// ---------------------------------------------------------
+// Reduced motion awareness.
+// ---------------------------------------------------------
+@mixin ct-reduced-motion {
+  @media (prefers-reduced-motion: reduce) {
+    @content;
+  }
+}
+
+// ---------------------------------------------------------
+// Halftone dot background overlay.
+// ---------------------------------------------------------
+@mixin ct-halftone($color: $ct-color-foreground, $spacing: 14px, $alpha: 0.18) {
+  --ct-halftone-size: #{$spacing};
+  --ct-halftone-color: #{color-mix(in srgb, #{$color} #{$alpha * 100%}, transparent)};
+
+  background-image: radial-gradient(
+    circle at center,
+    var(--ct-halftone-color) var(--ct-halftone-dot, #{ct-halftone-dot($spacing)}),
+    transparent calc(var(--ct-halftone-dot, #{ct-halftone-dot($spacing)}) + 1px)
+  );
+  background-size: var(--ct-halftone-size) var(--ct-halftone-size);
+}
+
+// ---------------------------------------------------------
+// Speed-lines background (radial streak fan).
+// ---------------------------------------------------------
+@mixin ct-speed-lines($color: $ct-color-inverse, $alpha: 0.5) {
+  background: repeating-conic-gradient(
+    from 0deg at 50% 50%,
+    transparent 0deg,
+    transparent 4deg,
+    #{color-mix(in srgb, #{$color} #{$alpha * 100%}, transparent)} 5.5deg,
+    #{color-mix(in srgb, #{$color} #{$alpha * 100%}, transparent)} 6.5deg,
+    transparent 7.5deg,
+    transparent 18deg
+  );
+}
+
+// ---------------------------------------------------------
+// Focus trap / visible state helpers are handled in JS.
+
+// ---------------------------------------------------------
+// Visually hidden but accessible.
+// ---------------------------------------------------------
+@mixin ct-visually-hidden {
+  position: absolute !important;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}

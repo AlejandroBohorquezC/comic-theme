@@ -1,0 +1,95 @@
+// =========================================================
+// Comic Theme — Comic Accordion
+//
+// Complements Bootstrap's collapse/accordion with comic
+// panel styling. Bootstrap functional classes are imported
+// in Phase 04; these classes handle the visual identity.
+// =========================================================
+
+@import 'abstracts/tokens';
+@import 'abstracts/mixins';
+
+.comic-accordion {
+  @include ct-panel-outline;
+
+  &__item {
+    & + & {
+      border-top: 2px solid $ct-border-color;
+    }
+  }
+
+  &__header {
+    margin: 0;
+  }
+
+  &__button {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: $ct-space-md;
+    width: 100%;
+    padding: $ct-space-md;
+    background: transparent;
+    border: 0;
+    font-family: $ct-font-display;
+    font-size: $ct-font-size-md;
+    font-weight: $ct-font-weight-black;
+    text-align: left;
+    color: $ct-color-foreground;
+    cursor: pointer;
+    transition: background-color $ct-duration-fast $ct-ease-out;
+
+    &:hover,
+    &:focus-visible {
+      background-color: $ct-color-muted;
+      outline: none;
+    }
+
+    &:focus-visible {
+      @include ct-focus-ring;
+    }
+  }
+
+  // Icon transition (plus / minus style).
+  &__icon {
+    position: relative;
+    width: 20px;
+    height: 20px;
+    flex: 0 0 auto;
+
+    &::before,
+    &::after {
+      content: "";
+      position: absolute;
+      background: $ct-color-foreground;
+      transition: transform $ct-duration-base $ct-ease-out;
+    }
+
+    &::before {
+      top: 9px;
+      left: 0;
+      width: 20px;
+      height: 3px;
+    }
+
+    &::after {
+      top: 0;
+      left: 9px;
+      width: 3px;
+      height: 20px;
+    }
+  }
+
+  &__item.is-open &__icon::after {
+    transform: rotate(90deg) scale(0);
+  }
+
+  &__content {
+    padding: 0 $ct-space-md $ct-space-md;
+
+    &.is-collapsing {
+      overflow: hidden;
+      transition: height $ct-duration-base $ct-ease-out;
+    }
+  }
+}

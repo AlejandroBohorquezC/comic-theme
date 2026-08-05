@@ -1,0 +1,49 @@
+// =========================================================
+// Comic Theme — Base
+// =========================================================
+
+@import 'abstracts/tokens';
+@import 'abstracts/mixins';
+
+// ---------------------------------------------------------
+// Box sizing defaults
+// ---------------------------------------------------------
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  background-color: $ct-color-background;
+  color: $ct-color-foreground;
+  font-family: $ct-font-body;
+  font-size: $ct-font-size-md;
+  line-height: $ct-line-height-base;
+  -webkit-font-smoothing: antialiased;
+}
+
+img,
+figure {
+  max-width: 100%;
+  height: auto;
+}
+
+// ---------------------------------------------------------
+// Reduced motion: kill decorative animations site-wide.
+// ---------------------------------------------------------
+@include ct-reduced-motion {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}

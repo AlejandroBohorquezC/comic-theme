@@ -1,0 +1,58 @@
+// =========================================================
+// Comic Theme — Functions
+// =========================================================
+
+@use 'sass:math';
+@use 'sass:color';
+@use 'sass:map';
+
+@import 'abstracts/tokens';
+
+// ---------------------------------------------------------
+// High-contrast text color picker
+// Chooses black or white text based on relative luminance.
+// ---------------------------------------------------------
+@function ct-readable-color($bg) {
+  $r: math.div(color.red($bg), 255);
+  $g: math.div(color.green($bg), 255);
+  $b: math.div(color.blue($bg), 255);
+
+  $linear: (
+    $r: _ct-linearize($r),
+    $g: _ct-linearize($g),
+    $b: _ct-linearize($b),
+  );
+
+  $luminance: 0.2126 * map.get($linear, 'r')
+             + 0.7152 * map.get($linear, 'g')
+             + 0.0722 * map.get($linear, 'b');
+
+  @if $luminance > 0.179 {
+    @return $ct-color-foreground;
+  }
+  @return $ct-color-inverse;
+}
+
+// Linearize an sRGB channel for luminance calculation.
+@function _ct-linearize($channel) {
+  @if $channel <= 0.03928 {
+    @return math.div($channel, 12.92);
+  }
+  @return math.pow(math.div($channel + 0.055, 1.055), 2.4);
+}
+
+// ---------------------------------------------------------
+// Clamp helper: fluid value between min and max by viewport.
+// ---------------------------------------------------------
+@function ct-fluid($min, $max, $vw-min: 380px, $vw-max: 1900px) {
+  $slope: math.div($max - $min, $vw-max - $vw-min);
+
+  @return clamp($min, $min + $slope * 100 * 1vw, $max);
+}
+
+// ---------------------------------------------------------
+// Halftone dot radius derived from a given dot size.
+// ---------------------------------------------------------
+@function ct-halftone-dot($spacing, $ratio: 0.32) {
+  @return $spacing * $ratio;
+}

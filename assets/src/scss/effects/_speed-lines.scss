@@ -1,0 +1,38 @@
+// =========================================================
+// Comic Theme — Speed Lines
+// =========================================================
+
+@import 'abstracts/tokens';
+@import 'abstracts/mixins';
+
+.ct-speed-lines {
+  position: relative;
+  overflow: hidden;
+
+  &::before {
+    content: "";
+    position: absolute;
+    inset: -20% -10%;
+    @include ct-speed-lines($ct-color-inverse, 0.35);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity $ct-duration-base $ct-ease-out;
+  }
+
+  &--active::before,
+  &:hover::before {
+    opacity: 1;
+  }
+
+  &--light::before {
+    background: repeating-conic-gradient(
+      from 0deg at 50% 50%,
+      color-mix(in srgb, var(--wp--preset--color--inverse, #FFFFFF) 0%, transparent) 0deg,
+      color-mix(in srgb, var(--wp--preset--color--inverse, #FFFFFF) 0%, transparent) 4deg,
+      color-mix(in srgb, var(--wp--preset--color--inverse, #FFFFFF) 40%, transparent) 5.5deg,
+      color-mix(in srgb, var(--wp--preset--color--inverse, #FFFFFF) 40%, transparent) 6.5deg,
+      color-mix(in srgb, var(--wp--preset--color--inverse, #FFFFFF) 0%, transparent) 7.5deg,
+      color-mix(in srgb, var(--wp--preset--color--inverse, #FFFFFF) 0%, transparent) 18deg
+    );
+  }
+}

@@ -1,0 +1,60 @@
+// =========================================================
+// Comic Theme — Accessibility base
+// =========================================================
+
+@import 'abstracts/tokens';
+@import 'abstracts/mixins';
+
+// ---------------------------------------------------------
+// Keyboard focus is always visible.
+// ---------------------------------------------------------
+:focus-visible {
+  @include ct-focus-ring;
+}
+
+:focus:not(:focus-visible) {
+  outline: none;
+}
+
+// ---------------------------------------------------------
+// Screen-reader-only elements.
+// ---------------------------------------------------------
+.ct-sr-only,
+.screen-reader-text {
+  @include ct-visually-hidden;
+}
+
+// ---------------------------------------------------------
+// Colour must never be the only information carrier.
+// Interactive elements also expose shape + text + state.
+// ---------------------------------------------------------
+a,
+button,
+[role='button'],
+input,
+select,
+textarea {
+  &[aria-disabled='true'],
+  &.is-disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+  }
+}
+
+// ---------------------------------------------------------
+// Skip link
+// ---------------------------------------------------------
+.ct-skip-link {
+  position: absolute;
+  left: $ct-space-md;
+  top: -100%;
+  z-index: 1000;
+  padding: $ct-space-sm $ct-space-md;
+  background: $ct-color-foreground;
+  color: $ct-color-inverse;
+  text-decoration: none;
+
+  &:focus {
+    top: $ct-space-md;
+  }
+}

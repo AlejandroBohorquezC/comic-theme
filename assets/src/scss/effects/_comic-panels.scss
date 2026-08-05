@@ -1,0 +1,51 @@
+// =========================================================
+// Comic Theme — Comic Panels
+// =========================================================
+
+@import 'abstracts/tokens';
+@import 'abstracts/mixins';
+@import 'abstracts/functions';
+
+.ct-panel {
+  position: relative;
+  @include ct-panel-outline;
+  overflow: hidden;
+
+  // Reveals the panel as a physically "pressed" piece.
+  &--shadow {
+    @include ct-offset-shadow($ct-shadow-offset-lg);
+  }
+
+  &--tilt {
+    transform: rotate(-1deg);
+
+    &:nth-child(even) {
+      transform: rotate(1deg);
+    }
+  }
+
+  // Gutter "gaps" between panels read as comic page gutters.
+  &--gutter {
+    padding: $ct-space-lg;
+    background-color: $ct-color-muted;
+  }
+
+  &__caption {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    padding: $ct-space-sm $ct-space-md;
+    background: color-mix(in srgb, var(--wp--preset--color--foreground, #111111) 82%, transparent);
+    color: $ct-color-inverse;
+    font-size: $ct-font-size-sm;
+  }
+
+  // A thin inner frame accent around media.
+  &__frame {
+    display: block;
+    width: 100%;
+    object-fit: cover;
+    aspect-ratio: 4 / 3;
+  }
+}

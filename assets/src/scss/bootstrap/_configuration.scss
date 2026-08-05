@@ -1,0 +1,62 @@
+// =========================================================
+// Comic Theme — Bootstrap Configuration (overrides)
+//
+// This file is imported AFTER Bootstrap's functions, variables,
+// maps and mixins, so these plain variable assignments override
+// Bootstrap's `!default` values. Values mirror the comic tokens.
+// Bootstrap source files are never edited directly.
+// =========================================================
+
+// ---------------------------------------------------------
+// Color system
+// ---------------------------------------------------------
+$primary:    #E03428;
+$secondary:  #FCD116;
+$success:    #2E7D32;
+$info:       #2266E0;
+$warning:    #FCD116;
+$danger:     #C62828;
+$light:      #F4F1EA;
+$dark:       #111111;
+
+$body-bg:           #FFFFFF;
+$body-color:        #111111;
+$color-contrast-dark:  #111111;
+$color-contrast-light: #FFFFFF;
+$min-contrast-ratio:   3.5;
+
+// ---------------------------------------------------------
+// Typography
+// ---------------------------------------------------------
+$font-family-sans-serif: "Trebuchet MS", "Segoe UI", Helvetica, Arial, sans-serif;
+$font-family-base:       "Trebuchet MS", "Segoe UI", Helvetica, Arial, sans-serif;
+$headings-font-family:   "Comic Sans MS", "Chalkboard SE", "Marker Felt", cursive;
+$headings-font-weight:   900;
+$headings-line-height:   1.1;
+$headings-text-transform: uppercase;
+
+// ---------------------------------------------------------
+// Border
+// ---------------------------------------------------------
+$border-radius:      2px;
+$border-radius-sm:   2px;
+$border-radius-lg:   2px;
+$border-radius-pill: 50rem;
+$border-width:       3px;
+
+// ---------------------------------------------------------
+// Links
+// ---------------------------------------------------------
+$link-color:            #E03428;
+$link-hover-color:      #2266E0;
+$link-decoration:       none;
+$link-hover-decoration: none;
+
+// ---------------------------------------------------------
+// Spacing / transitions / effects
+// ---------------------------------------------------------
+$spacer:        1rem;
+$enable-shadows: true;
+$enable-rounded: false;
+
+$grid-gutter-width: 2rem;

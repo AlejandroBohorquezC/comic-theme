@@ -1,0 +1,95 @@
+// =========================================================
+// Comic Theme — Design Tokens
+//
+// Single source of truth for the comic design language.
+// Always reference tokens here; do not hard-code values in
+// components unless it is a deliberate, documented exception.
+// =========================================================
+
+// ---------------------------------------------------------
+// Color tokens — Comic Classic base palette.
+//
+// These map to the WordPress global palette custom properties
+// (--wp--preset--color--*) so that switching a style variation
+// re-themes the compiled CSS at runtime, not just the editor.
+// The literal value is kept as a fallback when no variation is set.
+// ---------------------------------------------------------
+$ct-color-primary:    var(--wp--preset--color--primary, #E03428);    // Comic Red
+$ct-color-secondary:  var(--wp--preset--color--secondary, #FCD116);  // Comic Yellow
+$ct-color-tertiary:   var(--wp--preset--color--tertiary, #2266E0);   // Comic Blue
+$ct-color-foreground: var(--wp--preset--color--foreground, #111111); // Ink Black
+$ct-color-background: var(--wp--preset--color--background, #FFFFFF); // Paper White
+$ct-color-muted:      var(--wp--preset--color--muted, #F4F1EA);      // Newsprint
+$ct-color-inverse:    var(--wp--preset--color--inverse, #FFFFFF);    // On-dark text
+
+// ---------------------------------------------------------
+// Typography tokens
+// ---------------------------------------------------------
+$ct-font-display: "Comic Sans MS", "Chalkboard SE", "Marker Felt", cursive;
+$ct-font-body:    "Trebuchet MS", "Segoe UI", Helvetica, Arial, sans-serif;
+$ct-font-mono:    "Courier New", monospace;
+
+$ct-font-size-xs:      0.75rem;
+$ct-font-size-sm:      0.875rem;
+$ct-font-size-md:      1rem;
+$ct-font-size-lg:      clamp(1.25rem, 1.13rem + 0.61vw, 1.75rem);
+$ct-font-size-xl:      clamp(2rem, 1.7rem + 1.5vw, 3.25rem);
+$ct-font-size-2xl:     clamp(2.75rem, 2.2rem + 2.75vw, 5rem);
+
+$ct-font-weight-normal: 400;
+$ct-font-weight-bold:   700;
+$ct-font-weight-black:  900;
+
+$ct-line-height-tight: 1.1;
+$ct-line-height-base:  1.6;
+
+// ---------------------------------------------------------
+// Spacing tokens
+// ---------------------------------------------------------
+$ct-space-xs: 0.25rem;
+$ct-space-sm: 0.5rem;
+$ct-space-md: 1rem;
+$ct-space-lg: 1.5rem;
+$ct-space-xl: 2rem;
+$ct-space-2xl: 3rem;
+$ct-space-3xl: 4rem;
+
+// ---------------------------------------------------------
+// Border tokens
+// ---------------------------------------------------------
+$ct-border-width: 3px;
+$ct-border-width-thick: 5px;
+$ct-border-radius: 0;        // hard comic panel corners
+$ct-border-radius-sm: 2px;
+$ct-border-color: $ct-color-foreground;
+
+// ---------------------------------------------------------
+// Shadow tokens (offset comic shadows)
+// ---------------------------------------------------------
+$ct-shadow-offset: 4px;
+$ct-shadow-offset-lg: 8px;
+$ct-shadow-color: color-mix(in srgb, var(--wp--preset--color--foreground, #111111) 90%, transparent);
+
+// ---------------------------------------------------------
+// Motion tokens
+// ---------------------------------------------------------
+$ct-duration-fast: 120ms;
+$ct-duration-base: 220ms;
+$ct-duration-slow: 400ms;
+$ct-ease-out: cubic-bezier(0.2, 0.8, 0.2, 1);
+
+// ---------------------------------------------------------
+// Layout tokens
+// ---------------------------------------------------------
+$ct-container-max: 1200px;
+$ct-gutter: 1rem;
+$ct-header-height: 72px;
+
+// ---------------------------------------------------------
+// Breakpoints
+// ---------------------------------------------------------
+$ct-breakpoint-sm: 576px;
+$ct-breakpoint-md: 768px;
+$ct-breakpoint-lg: 992px;
+$ct-breakpoint-xl: 1200px;
+$ct-breakpoint-xxl: 1400px;

@@ -1,0 +1,67 @@
+// =========================================================
+// Comic Theme — Comic Card
+// =========================================================
+
+@import 'abstracts/tokens';
+@import 'abstracts/mixins';
+
+.comic-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  padding: $ct-space-md;
+  background-color: $ct-color-background;
+  @include ct-panel-outline;
+  @include ct-offset-shadow(3px);
+
+  &--featured {
+    padding: $ct-space-lg;
+    @include ct-offset-shadow($ct-shadow-offset-lg);
+  }
+
+  &--muted {
+    background-color: $ct-color-muted;
+  }
+
+  &--secondary {
+    background-color: $ct-color-secondary;
+  }
+
+  &--accent-top {
+    &::before {
+      content: "";
+      display: block;
+      height: $ct-border-width-thick;
+      margin: -$ct-space-md (-$ct-space-md) $ct-space-md;
+      background: $ct-color-primary;
+    }
+  }
+
+  &__image {
+    width: 100%;
+    display: block;
+    object-fit: cover;
+    margin-bottom: $ct-space-md;
+    @include ct-panel-outline(2px);
+
+    &--fill {
+      aspect-ratio: 16 / 9;
+    }
+
+    &--square {
+      aspect-ratio: 1 / 1;
+    }
+  }
+
+  &__title,
+  &__body,
+  &__action {
+    margin: 0 0 $ct-space-sm;
+  }
+
+  &__action {
+    margin-top: auto;
+    padding-top: $ct-space-md;
+  }
+}

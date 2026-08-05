@@ -1,0 +1,55 @@
+// =========================================================
+// Comic Theme — Post listing layout
+// =========================================================
+
+@import 'abstracts/tokens';
+@import 'abstracts/variables';
+@import 'abstracts/mixins';
+
+.comic-listing {
+  &__layout {
+    display: grid;
+    gap: $ct-space-xl;
+    align-items: start;
+
+    @include ct-media('lg') {
+      grid-template-columns: minmax(0, 1fr) 320px;
+    }
+  }
+
+  &__grid {
+    display: grid;
+    gap: $ct-space-lg;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+
+    @include ct-media('sm') {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    @include ct-media('lg') {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+  }
+}
+
+// ---------------------------------------------------------
+// Post footer (post meta)
+// ---------------------------------------------------------
+.post-footer {
+  display: flex;
+  flex-wrap: wrap;
+  gap: $ct-space-md;
+  align-items: center;
+  margin-block: $ct-space-lg;
+  padding-block: $ct-space-md;
+  border-top: 2px solid $ct-border-color;
+
+  .post-footer__date,
+  .wp-block-post-date,
+  .wp-block-post-author,
+  .wp-block-post-terms {
+    font-size: $ct-font-size-sm;
+  }
+}

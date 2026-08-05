@@ -1,0 +1,85 @@
+// =========================================================
+// Comic Theme — Comic Button
+// =========================================================
+
+@import 'abstracts/tokens';
+@import 'abstracts/variables';
+@import 'abstracts/mixins';
+@import 'abstracts/functions';
+
+.comic-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: $ct-space-sm;
+  padding: $ct-space-sm $ct-space-lg;
+  font-family: $ct-font-display;
+  font-size: $ct-font-size-md;
+  font-weight: $ct-font-weight-black;
+  line-height: 1.2;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  text-decoration: none;
+  color: $ct-text-on-primary;
+  background-color: $ct-color-primary;
+  border: $ct-border-width solid $ct-border-color;
+  border-radius: $ct-border-radius;
+  cursor: pointer;
+  user-select: none;
+  transition: transform $ct-duration-fast $ct-ease-out,
+              box-shadow $ct-duration-fast $ct-ease-out,
+              background-color $ct-duration-fast $ct-ease-out,
+              color $ct-duration-fast $ct-ease-out;
+
+  &:hover,
+  &:focus {
+    color: $ct-color-inverse;
+  }
+
+  &:hover {
+    @include ct-offset-shadow;
+    transform: translate(-2px, -2px);
+  }
+
+  &:active {
+    transform: translate(0, 0);
+    box-shadow: none;
+  }
+
+  &:focus-visible {
+    @include ct-focus-ring;
+  }
+
+  // -------------------------------------------------------
+  // Variations
+  // -------------------------------------------------------
+  &--secondary {
+    color: $ct-text-on-secondary;
+    background-color: $ct-color-secondary;
+  }
+
+  &--tertiary {
+    color: $ct-text-on-tertiary;
+    background-color: $ct-color-tertiary;
+  }
+
+  &--outline {
+    color: $ct-color-foreground;
+    background-color: transparent;
+  }
+
+  &--impact {
+    font-size: $ct-font-size-lg;
+    padding: $ct-space-md $ct-space-xl;
+    @include ct-offset-shadow($ct-shadow-offset-lg);
+
+    &:hover {
+      @include ct-offset-shadow($ct-shadow-offset-lg, $ct-color-foreground);
+    }
+  }
+
+  &--block {
+    display: flex;
+    width: 100%;
+  }
+}

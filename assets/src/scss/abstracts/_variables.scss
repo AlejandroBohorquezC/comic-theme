@@ -1,0 +1,71 @@
+// =========================================================
+// Comic Theme — Variables
+//
+// Maps that describe the design system for iteration.
+// These are derived from tokens and consumed by mixins and
+// components. Bootstrap-variable compatibility is added in
+// assets/src/scss/bootstrap/_configuration.scss (Phase 04).
+// =========================================================
+
+@use 'sass:map';
+
+@import 'abstracts/tokens';
+
+// ---------------------------------------------------------
+// Color roles
+// ---------------------------------------------------------
+$ct-colors: (
+  'primary':    $ct-color-primary,
+  'secondary':  $ct-color-secondary,
+  'tertiary':   $ct-color-tertiary,
+  'foreground': $ct-color-foreground,
+  'background': $ct-color-background,
+  'muted':      $ct-color-muted,
+  'inverse':    $ct-color-inverse,
+);
+
+// ---------------------------------------------------------
+// Text colors by surface (contrast-aware)
+// ---------------------------------------------------------
+$ct-text-on-primary:    $ct-color-inverse;
+$ct-text-on-secondary:  $ct-color-foreground;
+$ct-text-on-tertiary:   $ct-color-inverse;
+$ct-text-on-foreground: $ct-color-inverse;
+$ct-text-on-background: $ct-color-foreground;
+$ct-text-on-muted:      $ct-color-foreground;
+
+// ---------------------------------------------------------
+// Font sizes
+// ---------------------------------------------------------
+$ct-font-sizes: (
+  'xs':  $ct-font-size-xs,
+  'sm':  $ct-font-size-sm,
+  'md':  $ct-font-size-md,
+  'lg':  $ct-font-size-lg,
+  'xl':  $ct-font-size-xl,
+  '2xl': $ct-font-size-2xl,
+);
+
+// ---------------------------------------------------------
+// Spacing
+// ---------------------------------------------------------
+$ct-spacings: (
+  'xs':  $ct-space-xs,
+  'sm':  $ct-space-sm,
+  'md':  $ct-space-md,
+  'lg':  $ct-space-lg,
+  'xl':  $ct-space-xl,
+  '2xl': $ct-space-2xl,
+  '3xl': $ct-space-3xl,
+);
+
+// ---------------------------------------------------------
+// Breakpoint list used by the responsive mixin
+// ---------------------------------------------------------
+$ct-breakpoints: (
+  'sm':  $ct-breakpoint-sm,
+  'md':  $ct-breakpoint-md,
+  'lg':  $ct-breakpoint-lg,
+  'xl':  $ct-breakpoint-xl,
+  'xxl': $ct-breakpoint-xxl,
+);

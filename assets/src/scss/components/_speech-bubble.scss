@@ -1,0 +1,52 @@
+// =========================================================
+// Comic Theme — Speech Bubble
+// =========================================================
+
+@import 'abstracts/tokens';
+@import 'abstracts/mixins';
+
+.comic-speech-bubble {
+  position: relative;
+  display: inline-block;
+  max-width: 24rem;
+  padding: $ct-space-md $ct-space-lg;
+  background-color: $ct-color-background;
+  @include ct-panel-outline;
+
+  &::after {
+    content: "";
+    position: absolute;
+    left: $ct-space-lg;
+    bottom: -14px;
+    border-style: solid;
+    border-width: 14px 12px 0 12px;
+    border-color: $ct-border-color transparent transparent transparent;
+  }
+
+  &--thought {
+    border-radius: 50%;
+
+    &::before,
+    &::after {
+      content: "";
+      position: absolute;
+      background: $ct-color-foreground;
+      border-radius: 50%;
+    }
+
+    &::after {
+      left: $ct-space-md;
+      bottom: -10px;
+      width: 14px;
+      height: 14px;
+      border: none;
+    }
+
+    &::before {
+      left: calc(#{$ct-space-md} + 16px);
+      bottom: -18px;
+      width: 8px;
+      height: 8px;
+    }
+  }
+}

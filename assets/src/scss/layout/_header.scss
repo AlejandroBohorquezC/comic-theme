@@ -1,0 +1,90 @@
+// =========================================================
+// Comic Theme — Header layout
+// =========================================================
+
+@import 'abstracts/tokens';
+@import 'abstracts/variables';
+@import 'abstracts/mixins';
+
+.site-header {
+  position: relative;
+  z-index: 100;
+  background-color: $ct-color-background;
+  border-bottom: $ct-border-width solid $ct-border-color;
+
+  &__bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: $ct-space-md;
+    min-height: $ct-header-height;
+    padding-block: $ct-space-sm;
+
+    .wp-block-site-title {
+      margin: 0;
+      font-size: $ct-font-size-lg;
+      line-height: 1;
+
+      a {
+        color: $ct-color-foreground;
+        text-decoration: none;
+
+        &:hover {
+          color: $ct-color-primary;
+        }
+      }
+    }
+  }
+
+  &__actions {
+    display: flex;
+    align-items: center;
+    gap: $ct-space-sm;
+  }
+
+  // Search region toggled from the header.
+  &__search {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    padding: $ct-space-md $ct-gutter;
+    background-color: $ct-color-muted;
+    border-bottom: $ct-border-width solid $ct-border-color;
+    display: none;
+
+    &.is-open {
+      display: block;
+    }
+  }
+}
+
+// Mobile navigation trigger.
+.site-header__toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: $ct-space-sm;
+  padding: $ct-space-sm $ct-space-md;
+  background-color: $ct-color-secondary;
+  border: $ct-border-width solid $ct-border-color;
+  border-radius: $ct-border-radius;
+  font-family: $ct-font-display;
+  font-size: $ct-font-size-sm;
+  font-weight: $ct-font-weight-black;
+  text-transform: uppercase;
+  cursor: pointer;
+
+  &:focus-visible {
+    @include ct-focus-ring;
+  }
+}
+
+// Primary navigation is hidden on small screens; the offcanvas
+// mobile navigation takes over below the md breakpoint.
+.site-nav {
+  display: none;
+
+  @include ct-media('md') {
+    display: block;
+  }
+}

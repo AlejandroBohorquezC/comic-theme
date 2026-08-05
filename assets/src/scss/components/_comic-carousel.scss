@@ -1,0 +1,181 @@
+// =========================================================
+// Comic Theme — Comic Carousel
+//
+// Complements Bootstrap's carousel component with the
+// comic wind-trail and speed-line identity layers.
+// Bootstrap structural styles are imported in Phase 04.
+// =========================================================
+
+@import 'abstracts/tokens';
+@import 'abstracts/mixins';
+
+.comic-carousel {
+  position: relative;
+  background-color: $ct-color-muted;
+  @include ct-panel-outline;
+
+  // Native slides occupy a reserved, stable height area.
+  &__stage {
+    position: relative;
+    overflow: hidden;
+    aspect-ratio: 16 / 9;
+
+    @include ct-media('md') {
+      aspect-ratio: 21 / 9;
+    }
+  }
+
+  &__slide {
+    width: 100%;
+    height: 100%;
+
+    img,
+    .wp-block-cover {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+  }
+
+  // Decorative motion layers (non-interactive).
+  > .ct-wind-trail,
+  > .ct-speed-lines {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    z-index: 1;
+  }
+
+  // The effect container is positioned relative to the carousel itself.
+  [data-ct-carousel-effects] {
+    position: relative;
+  }
+
+  // ---------------------------------------------------------------
+  // Level 3 transition sequence: wind trail + speed lines + impact.
+  // Layers are injected by `carousel-effects.js` and only animate
+  // while the carousel carries `.comic-carousel--fx-active`.
+  // They are purely decorative and never block controls.
+  // ---------------------------------------------------------------
+  .comic-carousel-fx {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+    pointer-events: none;
+    z-index: 1;
+    opacity: 0;
+
+    &__wind,
+    &__speed,
+    &__impact {
+      position: absolute;
+      inset: 0;
+      opacity: 0;
+    }
+
+    // Wind-trail band sweeping across the stage.
+    &__wind::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      left: 0;
+      width: 22%;
+      background: linear-gradient(
+        90deg,
+        transparent,
+        color-mix(in srgb, var(--wp--preset--color--secondary, #FCD116) 55%, transparent),
+        color-mix(in srgb, var(--wp--preset--color--inverse, #FFFFFF) 30%, transparent),
+        transparent
+      );
+      transform: translateX(-120%);
+    }
+
+    // Radial speed-line fan behind the transition.
+    &__speed {
+      @include ct-speed-lines($ct-color-inverse, 0.28);
+    }
+
+    // Brief center flash when the new slide lands.
+    &__impact {
+      background: radial-gradient(
+        circle at center,
+        color-mix(in srgb, var(--wp--preset--color--secondary, #FCD116) 85%, transparent),
+        transparent 70%
+      );
+    }
+  }
+
+  // Active orchestration (set/removed by JS on slide events).
+  &--fx-active {
+    .comic-carousel-fx {
+      opacity: 1;
+
+      &__wind::before {
+        animation: ct-wind-trail $ct-duration-slow $ct-ease-out both;
+      }
+
+      &__speed {
+        animation: ct-speed-fade $ct-duration-slow $ct-ease-out both;
+      }
+
+      &__impact {
+        animation: ct-impact-flash $ct-duration-base $ct-ease-out both;
+        animation-delay: $ct-duration-base;
+      }
+    }
+  }
+
+  @include ct-reduced-motion {
+    .comic-carousel-fx {
+      display: none;
+    }
+  }
+
+  &--hero {
+    .comic-carousel__stage {
+      aspect-ratio: 16 / 10;
+    }
+  }
+
+  // ---------------------------------------------------------------
+  // Card carousel — multi-card slides (used by the Card Carousel
+  // pattern). Each native `carousel-item` holds a responsive grid of
+  // comic cards. Structural slide stacking is handled by Bootstrap.
+  // ---------------------------------------------------------------
+  &--cards {
+    background-color: transparent;
+    border: 0;
+
+    .card-carousel__stage {
+      aspect-ratio: auto;
+      overflow: hidden;
+    }
+
+    .card-carousel__slide {
+      height: auto;
+      padding: $ct-space-xs;
+    }
+
+    .card-carousel__grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: $ct-space-md;
+
+      @include ct-media('sm') {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      @include ct-media('md') {
+        grid-template-columns: repeat(3, 1fr);
+      }
+    }
+
+    .comic-card__image--fill img {
+      width: 100%;
+      height: auto;
+      aspect-ratio: 3 / 2;
+      object-fit: cover;
+    }
+  }
+}
