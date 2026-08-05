@@ -1,0 +1,47 @@
+// =========================================================
+// Comic Theme — Corner burst
+//
+// A small radial impact "burst" that erupts from a component
+// corner on hover. Level 1 — subtle, decorative, and disabled
+// under prefers-reduced-motion. Uses transform/opacity only.
+// =========================================================
+
+@import 'abstracts/tokens';
+@import 'abstracts/mixins';
+
+// Keyframe: the burst dot pops in and fades out.
+@keyframes ct-burst {
+  0%   { transform: scale(0); opacity: 0; }
+  40%  { opacity: 1; }
+  100% { transform: scale(1); opacity: 0; }
+}
+
+// Base burst element, anchored to a component corner.
+.ct-burst {
+  position: absolute;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+background: radial-gradient(
+    circle at center,
+    color-mix(in srgb, var(--wp--preset--color--secondary, #FCD116) 95%, transparent),
+    transparent 65%
+  );
+  opacity: 0;
+  pointer-events: none;
+  z-index: 2;
+  transform: scale(0);
+}
+
+// Hover states fire the burst animation on the corner element.
+.ct-burst--topleft  { top: 12px;  left: 12px; }
+.ct-burst--topright { top: 12px;  right: 12px; }
+.ct-burst--bottomright { bottom: 12px; right: 12px; }
+.ct-burst--bottomleft   { bottom: 12px; left: 12px; }
+
+// Reduced motion: hovers must not animate.
+@include ct-reduced-motion {
+  .ct-burst {
+    display: none;
+  }
+}

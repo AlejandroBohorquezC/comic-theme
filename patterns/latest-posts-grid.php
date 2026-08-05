@@ -11,8 +11,10 @@ return array(
 	'categories'    => array( 'comic-cards' ),
 	'viewportWidth' => 1300,
 	'blockTypes'    => array( 'core/query' ),
-	'content'       => '<!-- wp:group {"tagName":"section","className":"latest-posts-grid","layout":{"type":"constrained"}} -->
-<section class="wp-block-group latest-posts-grid">
+	'content'       => '<!-- wp:group {"tagName":"section","className":"latest-posts-grid comic-section comic-section--tertiary","layout":{"type":"default"}} -->
+<section class="wp-block-group latest-posts-grid comic-section comic-section--tertiary">
+	<!-- wp:group {"className":"comic-section__content comic-section__content--framed","layout":{"type":"default"}} -->
+	<div class="wp-block-group comic-section__content comic-section__content--framed">
 	<!-- wp:group {"className":"latest-posts-grid__header","layout":{"type":"default"}} -->
 	<div class="wp-block-group latest-posts-grid__header">
 		<!-- wp:paragraph {"className":"ct-eyebrow","fontSize":"small"} -->
@@ -51,6 +53,8 @@ return array(
 		<!-- /wp:query-no-results -->
 	</div>
 	<!-- /wp:query -->
+</div>
+<!-- /wp:group -->
 </section>
 <!-- /wp:group -->',
 );

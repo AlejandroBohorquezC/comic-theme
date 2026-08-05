@@ -32,7 +32,10 @@ function comic_theme_enqueue_assets() {
 			get_template_directory_uri() . '/assets/dist/js/theme.min.js',
 			array(),
 			( $theme->get( 'Version' ) ? $theme->get( 'Version' ) : COMIC_THEME_VERSION ),
-			true
+			array(
+				'in_footer' => true,
+				'strategy'  => 'defer',
+			)
 		);
 	}
 }

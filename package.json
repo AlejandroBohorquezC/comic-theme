@@ -9,7 +9,7 @@
     "build:css": "sass --quiet-deps --load-path=assets/src/scss --load-path=node_modules assets/src/scss/main.scss assets/dist/css/theme.min.css --style=compressed --no-source-map",
     "build:css:watch": "sass --quiet-deps --load-path=assets/src/scss --load-path=node_modules --watch assets/src/scss/main.scss assets/dist/css/theme.min.css",
     "build:js": "node scripts/build-js.mjs",
-    "lint": "sass --no-source-map --quiet-deps assets/src/scss/main.scss > /dev/null"
+    "lint": "node scripts/lint-css.mjs"
   },
   "devDependencies": {
     "bootstrap": "^5.3.8",

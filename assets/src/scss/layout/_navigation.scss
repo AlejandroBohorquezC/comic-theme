@@ -15,7 +15,10 @@
   list-style: none;
 }
 
-.site-nav__link {
+// Desktop navigation links. The WordPress Navigation block renders
+// links as `.wp-block-navigation-item__content` inside the list
+// (`.site-nav__list`), so the interaction states target that class.
+.site-nav__list .wp-block-navigation-item__content {
   position: relative;
   display: inline-block;
   padding: $ct-space-xs 0;
@@ -26,7 +29,9 @@
   letter-spacing: 0.06em;
   color: $ct-color-foreground;
   text-decoration: none;
+  transition: color $ct-duration-fast $ct-ease-out;
 
+  // Animated underline accent.
   &::after {
     content: "";
     position: absolute;
@@ -35,16 +40,48 @@
     width: 0;
     height: $ct-border-width;
     background-color: $ct-color-primary;
-    transition: width $ct-duration-fast $ct-ease-out;
+    transition: width $ct-duration-fast $ct-ease-out,
+                height $ct-duration-fast $ct-ease-out;
   }
 
-  &:hover,
-  &.current-menu-item,
-  &.is-current {
+  &:hover {
     color: $ct-color-primary;
 
     &::after {
       width: 100%;
+      height: $ct-border-width-thick;
+      background: linear-gradient(
+        90deg,
+        var(--wp--preset--color--primary, #E03428) 0 60%,
+        var(--wp--preset--color--secondary, #FCD116) 60% 100%
+      );
+    }
+  }
+
+  // Persistent current-page indicator: solid underline + accent diamond.
+  &[aria-current="page"],
+  .wp-block-navigation-item.current-menu-item > & {
+    color: $ct-color-primary;
+
+    &::before {
+      content: "";
+      position: absolute;
+      left: -10px;
+      top: 50%;
+      width: 8px;
+      height: 8px;
+      transform: translateY(-50%) rotate(45deg);
+      background: $ct-color-primary;
+    }
+
+    &::after {
+      width: 100%;
+      height: $ct-border-width-thick;
+      background: linear-gradient(
+        90deg,
+        var(--wp--preset--color--primary, #E03428) 0 60%,
+        var(--wp--preset--color--secondary, #FCD116) 60% 100%
+      );
     }
   }
 

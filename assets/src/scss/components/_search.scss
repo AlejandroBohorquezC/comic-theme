@@ -53,7 +53,21 @@
     border-left: 0;
     border-radius: $ct-border-radius;
     cursor: pointer;
-    transition: background-color $ct-duration-fast $ct-ease-out;
+    @include ct-offset-shadow;
+    transition: transform $ct-duration-fast $ct-ease-out,
+                box-shadow $ct-duration-fast $ct-ease-out,
+                background-color $ct-duration-fast $ct-ease-out;
+
+    &:hover {
+      transform: translate(-1px, -1px);
+      @include ct-offset-shadow($ct-shadow-offset-lg);
+      background-color: color-mix(in srgb, $ct-color-primary 90%, $ct-color-secondary);
+    }
+
+    &:active {
+      transform: translate(0, 0);
+      box-shadow: 1px 1px 0 0 $ct-shadow-color;
+    }
 
     &:focus-visible {
       @include ct-focus-ring;

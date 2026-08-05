@@ -51,6 +51,14 @@
     position: relative;
   }
 
+  // Carousel controls stay keyboard-accessible with a visible focus ring.
+  .carousel-control-prev,
+  .carousel-control-next {
+    &:focus-visible {
+      @include ct-focus-ring;
+    }
+  }
+
   // ---------------------------------------------------------------
   // Level 3 transition sequence: wind trail + speed lines + impact.
   // Layers are injected by `carousel-effects.js` and only animate

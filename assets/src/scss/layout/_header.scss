@@ -59,8 +59,10 @@
   }
 }
 
-// Mobile navigation trigger.
+// Search / menu controls — part of the comic component system:
+// strong border, offset shadow, hover lift, pressed state, focus ring.
 .site-header__toggle {
+  position: relative;
   display: inline-flex;
   align-items: center;
   gap: $ct-space-sm;
@@ -72,10 +74,41 @@
   font-size: $ct-font-size-sm;
   font-weight: $ct-font-weight-black;
   text-transform: uppercase;
+  letter-spacing: 0.04em;
   cursor: pointer;
+  @include ct-offset-shadow;
+  transition: transform $ct-duration-fast $ct-ease-out,
+              box-shadow $ct-duration-fast $ct-ease-out,
+              background-color $ct-duration-fast $ct-ease-out;
+
+  &:hover {
+    transform: translate(-2px, -2px);
+    @include ct-offset-shadow($ct-shadow-offset-lg);
+  }
+
+  // Pressed close to the shadow.
+  &:active {
+    transform: translate(0, 0);
+    box-shadow: 2px 2px 0 0 $ct-shadow-color;
+  }
+
+  // Open/pressed control stays visually engaged.
+  &[aria-expanded="true"] {
+    background-color: color-mix(in srgb, $ct-color-secondary 80%, $ct-color-primary);
+  }
 
   &:focus-visible {
     @include ct-focus-ring;
+  }
+}
+
+@include ct-reduced-motion {
+  .site-header__toggle {
+    transition: none;
+
+    &:hover {
+      transform: none;
+    }
   }
 }
 

@@ -14,6 +14,41 @@
   background-color: $ct-color-background;
   @include ct-panel-outline;
   @include ct-offset-shadow(3px);
+  transition: transform $ct-duration-fast $ct-ease-out,
+              box-shadow $ct-duration-fast $ct-ease-out;
+
+  // Corner burst element (fires on hover).
+  &::after {
+    content: "";
+    position: absolute;
+    top: $ct-space-sm;
+    right: $ct-space-sm;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background: radial-gradient(
+      circle at center,
+      color-mix(in srgb, var(--wp--preset--color--secondary, #FCD116) 90%, transparent),
+      transparent 62%
+    );
+    opacity: 0;
+    transform: scale(0);
+    pointer-events: none;
+    z-index: 1;
+  }
+
+  // Lively hover only for interactive cards (those containing a link);
+  // static informational cards stay calm so they don't look clickable.
+  &:has(a) {
+    &:hover {
+      transform: translate(-2px, -2px);
+      @include ct-offset-shadow($ct-shadow-offset-lg);
+
+      &::after {
+        animation: ct-burst $ct-duration-base $ct-ease-out;
+      }
+    }
+  }
 
   &--featured {
     padding: $ct-space-lg;
@@ -63,5 +98,20 @@
   &__action {
     margin-top: auto;
     padding-top: $ct-space-md;
+  }
+}
+
+// Reduced motion: no hover lift / burst animation.
+@include ct-reduced-motion {
+  .comic-card {
+    transition: none;
+
+    &:hover {
+      transform: none;
+    }
+
+    &::after {
+      display: none;
+    }
   }
 }

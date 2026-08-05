@@ -32,6 +32,32 @@
       grid-template-columns: repeat(3, minmax(0, 1fr));
     }
   }
+
+  // Pagination joins the shared interaction language.
+  .page-numbers,
+  .wc-block-pagination .page-numbers {
+    padding: $ct-space-xs $ct-space-sm;
+    color: $ct-color-foreground;
+    text-decoration: none;
+    border: 2px solid $ct-border-color;
+    transition: background-color $ct-duration-fast $ct-ease-out,
+                color $ct-duration-fast $ct-ease-out;
+
+    &:hover {
+      background-color: $ct-color-secondary;
+      color: $ct-color-foreground;
+    }
+
+    &.current,
+    &[aria-current="page"] {
+      background-color: $ct-color-foreground;
+      color: $ct-color-inverse;
+    }
+
+    &:focus-visible {
+      @include ct-focus-ring;
+    }
+  }
 }
 
 // ---------------------------------------------------------

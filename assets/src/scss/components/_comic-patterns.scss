@@ -20,14 +20,20 @@
     display: grid;
     gap: $ct-space-xl;
     align-items: center;
+    min-width: 0;
 
     @include ct-media('md') {
       grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
     }
   }
 
+  &__content {
+    min-width: 0;
+  }
+
   &__title {
     margin-bottom: $ct-space-md;
+    text-wrap: balance;
   }
 
   &__description {
@@ -43,10 +49,23 @@
   &__visual {
     display: flex;
     align-items: center;
+    min-width: 0;
+
+    // Small screens: never let the tall display title collide with the
+    // image column — the visual reflows below the content.
+    @include ct-media('md') {
+      min-width: 0;
+    }
   }
 
   &__image {
     margin: 0;
+    max-width: 100%;
+
+    img {
+      max-width: 100%;
+      height: auto;
+    }
   }
 }
 

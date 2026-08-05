@@ -8,6 +8,8 @@
 @import 'abstracts/functions';
 
 .comic-button {
+  position: relative;
+  overflow: hidden;
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -31,6 +33,25 @@
               background-color $ct-duration-fast $ct-ease-out,
               color $ct-duration-fast $ct-ease-out;
 
+  // Subtle impact puff released from the lower-right corner on hover.
+  &::after {
+    content: "";
+    position: absolute;
+    right: $ct-space-sm;
+    bottom: $ct-space-sm;
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    background: radial-gradient(
+      circle at center,
+      color-mix(in srgb, var(--wp--preset--color--secondary, #FCD116) 85%, transparent),
+      transparent 60%
+    );
+    opacity: 0;
+    transform: scale(0);
+    pointer-events: none;
+  }
+
   &:hover,
   &:focus {
     color: $ct-color-inverse;
@@ -39,15 +60,31 @@
   &:hover {
     @include ct-offset-shadow;
     transform: translate(-2px, -2px);
+
+    &::after {
+      animation: ct-burst $ct-duration-base $ct-ease-out;
+    }
   }
 
+  // Pressed state: the button moves back toward its shadow, so the
+  // offset shadow visibly "flattens" under the panel.
   &:active {
     transform: translate(0, 0);
-    box-shadow: none;
+    box-shadow: 2px 2px 0 0 $ct-shadow-color;
   }
 
   &:focus-visible {
     @include ct-focus-ring;
+  }
+
+  // Disabled state: reduced emphasis, no interactive feedback.
+  &:disabled,
+  &[aria-disabled="true"] {
+    cursor: not-allowed;
+    opacity: 0.55;
+    transform: none;
+    box-shadow: none;
+    pointer-events: none;
   }
 
   // -------------------------------------------------------
@@ -63,9 +100,17 @@
     background-color: $ct-color-tertiary;
   }
 
+  // Outline button adapts to its surface: ink text on paper, and a
+  // paper chip on colored bands so it stays legible everywhere.
   &--outline {
-    color: $ct-color-foreground;
+    color: inherit;
     background-color: transparent;
+
+    &:hover,
+    &:focus {
+      color: $ct-color-foreground;
+      background-color: $ct-color-inverse;
+    }
   }
 
   &--impact {
@@ -81,5 +126,20 @@
   &--block {
     display: flex;
     width: 100%;
+  }
+}
+
+// Reduced motion: no hover lift / impact puff.
+@include ct-reduced-motion {
+  .comic-button {
+    transition: none;
+
+    &:hover {
+      transform: none;
+    }
+
+    &::after {
+      display: none;
+    }
   }
 }

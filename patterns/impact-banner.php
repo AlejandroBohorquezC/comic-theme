@@ -11,8 +11,12 @@ return array(
 	'categories'    => array( 'comic-hero', 'comic-sections' ),
 	'viewportWidth' => 1300,
 	'blockTypes'    => array( 'core/post-content' ),
-	'content'       => '<!-- wp:group {"tagName":"section","className":"comic-banner comic-banner--primary comic-banner--split ct-panel ct-panel--shadow","layout":{"type":"constrained"}} -->
-<section class="wp-block-group comic-banner comic-banner--primary comic-banner--split ct-panel ct-panel--shadow">
+	'content'       => '<!-- wp:group {"tagName":"div","className":"comic-section comic-section--plain","layout":{"type":"default"}} -->
+<div class="wp-block-group comic-section comic-section--plain">
+	<!-- wp:group {"className":"comic-section__content","layout":{"type":"default"}} -->
+	<div class="wp-block-group comic-section__content">
+	<!-- wp:group {"tagName":"section","className":"comic-banner comic-banner--primary comic-banner--split ct-panel ct-panel--shadow","layout":{"type":"default"}} -->
+	<section class="wp-block-group comic-banner comic-banner--primary comic-banner--split ct-panel ct-panel--shadow">
 	<!-- wp:paragraph {"className":"ct-onomatopoeia"} -->
 	<p class="ct-onomatopoeia">Pow!</p>
 	<!-- /wp:paragraph -->
@@ -36,6 +40,10 @@ return array(
 		<!-- /wp:buttons -->
 	</div>
 	<!-- /wp:group -->
-</section>
+	</section>
+	<!-- /wp:group -->
+	</div>
+	<!-- /wp:group -->
+</div>
 <!-- /wp:group -->',
 );

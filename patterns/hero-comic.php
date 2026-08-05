@@ -11,8 +11,10 @@ return array(
 	'categories'    => array( 'comic-hero' ),
 	'viewportWidth' => 1300,
 	'blockTypes'    => array( 'core/post-content' ),
-	'content'       => '<!-- wp:group {"tagName":"section","className":"comic-hero","layout":{"type":"constrained"}} -->
-<section class="wp-block-group comic-hero">
+	'content'       => '<!-- wp:group {"tagName":"section","className":"comic-hero comic-section comic-section--burst comic-section--speed-lines","layout":{"type":"default"}} -->
+<section class="wp-block-group comic-hero comic-section comic-section--burst comic-section--speed-lines">
+	<!-- wp:group {"className":"comic-section__content","layout":{"type":"default"}} -->
+	<div class="wp-block-group comic-section__content">
 	<!-- wp:group {"className":"comic-hero__grid","layout":{"type":"default"}} -->
 	<div class="wp-block-group comic-hero__grid">
 		<!-- wp:group {"className":"comic-hero__content","layout":{"type":"default"}} -->
@@ -50,6 +52,8 @@ return array(
 			<!-- /wp:image -->
 		</div>
 		<!-- /wp:group -->
+	</div>
+	<!-- /wp:group -->
 	</div>
 	<!-- /wp:group -->
 </section>

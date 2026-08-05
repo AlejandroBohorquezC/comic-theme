@@ -1,0 +1,143 @@
+// =========================================================
+// Comic Theme — Section backgrounds and rhythm
+//
+// Separates the full-width background (the section) from the
+// constrained content column (comic-section__content), and offers
+// a reusable system of background treatments so visual intensity
+// can follow content importance instead of repeating the same
+// halftone pattern everywhere. Colors use the WordPress
+// custom-property tokens so the 3 style variations re-theme
+// these sections at runtime.
+// =========================================================
+
+@import 'abstracts/tokens';
+@import 'abstracts/variables';
+@import 'abstracts/mixins';
+
+.comic-section {
+  position: relative;
+  padding-block: $ct-space-3xl;
+  overflow: hidden;
+
+  // Content always sits above the decorative overlay layers.
+  & > * {
+    position: relative;
+    z-index: 1;
+  }
+
+  // -------------------------------------------------------
+  // Color variants (contrast-aware text).
+  // -------------------------------------------------------
+  &--primary {
+    background-color: $ct-color-primary;
+    color: $ct-text-on-primary;
+  }
+
+  &--secondary {
+    background-color: $ct-color-secondary;
+    color: $ct-text-on-secondary;
+  }
+
+  &--tertiary {
+    background-color: $ct-color-tertiary;
+    color: $ct-text-on-tertiary;
+  }
+
+  &--muted {
+    background-color: $ct-color-muted;
+    color: $ct-text-on-muted;
+  }
+
+  &--ink {
+    background-color: $ct-color-foreground;
+    color: $ct-color-inverse;
+  }
+
+  // Plain / no band — visual rest between intense sections.
+  &--plain {
+    background-color: transparent;
+    color: $ct-text-on-background;
+  }
+
+  // -------------------------------------------------------
+  // Directional / texture variants (variety without halftone)
+  // -------------------------------------------------------
+
+  // Soft, low-contrast vertical gradient (visual rest).
+  &--soft {
+    color: $ct-text-on-background;
+    background: linear-gradient(
+      180deg,
+      $ct-color-muted 0%,
+      $ct-color-background 100%
+    );
+  }
+
+  // Diagonal color-to-color gradient (moderate energy).
+  &--gradient {
+    color: $ct-color-inverse;
+    background: linear-gradient(
+      135deg,
+      var(--wp--preset--color--primary, #E03428) 0%,
+      var(--wp--preset--color--secondary, #FCD116) 100%
+    );
+  }
+
+  // Hero burst: radial comic gradient (variation-aware).
+  &--burst {
+    color: $ct-color-foreground;
+    background: var(
+      --wp--preset--gradient--comic-burst,
+      radial-gradient(circle at 50% 50%, #FCD116 0%, #E03428 100%)
+    );
+  }
+
+  // -------------------------------------------------------
+  // Decorative overlays (non-interactive, below content)
+  // -------------------------------------------------------
+  &--speed-lines::before,
+  &--dots-light::before,
+  &--dots-dark::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+  }
+
+  // Directional movement, used sparingly on action sections.
+  &--speed-lines::before {
+    @include ct-speed-lines($ct-color-inverse, 0.18);
+  }
+
+  // Halftone dots — selective, never the default for every section.
+  &--dots-light::before {
+    @include ct-halftone($ct-color-inverse, 18px, 0.1);
+  }
+
+  &--dots-dark::before {
+    @include ct-halftone($ct-color-foreground, 18px, 0.08);
+  }
+
+  // -------------------------------------------------------
+  // Content column — background width != content width.
+  // The section is full viewport width; the content stays in a
+  // controlled centered column with gutters.
+  // -------------------------------------------------------
+  &__content {
+    width: 100%;
+    max-width: $ct-container-max;
+    margin-inline: auto;
+    padding-inline: $ct-gutter;
+  }
+
+  // Optional comic "page" framing behind the content: a paper panel
+  // with thick outline and offset shadow sitting on the color band.
+  &__content--framed {
+    padding-block: $ct-space-lg;
+    background-color: $ct-color-background;
+    color: $ct-color-foreground;
+    @include ct-panel-outline;
+    @include ct-offset-shadow($ct-shadow-offset-lg);
+  }
+}

@@ -1,8 +1,11 @@
-# dependencies
+# node_modules
 /node_modules
 
-# production build output - assets are committed as dist assets for the theme
-/assets/dist
+# production build artifacts ARE tracked so the theme is self-contained
+# (a fresh checkout serves compiled CSS/JS without a build step).
+# Only ignore transient editor/backup output inside dist.
+/assets/dist/**/*.map
+/assets/dist/**/*.bak
 
 # logs
 *.log

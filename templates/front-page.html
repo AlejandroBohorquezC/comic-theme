@@ -1,10 +1,12 @@
 <!-- wp:template-part {"slug":"header","area":"header"} /-->
 
-<!-- wp:group {"tagName":"main","layout":{"type":"constrained"}} -->
-<main class="wp-block-group site-main">
+<!-- wp:group {"tagName":"main","layout":{"type":"default"}} -->
+<main id="site-main" class="wp-block-group site-main">
 
-	<!-- wp:group {"tagName":"section","className":"comic-hero","layout":{"type":"constrained"}} -->
-	<section class="wp-block-group comic-hero">
+	<!-- wp:group {"tagName":"section","className":"comic-hero comic-section comic-section--burst comic-section--speed-lines","layout":{"type":"default"}} -->
+	<section class="wp-block-group comic-hero comic-section comic-section--burst comic-section--speed-lines">
+		<!-- wp:group {"className":"comic-section__content","layout":{"type":"default"}} -->
+		<div class="wp-block-group comic-section__content">
 		<!-- wp:group {"className":"comic-hero__grid","layout":{"type":"default"}} -->
 		<div class="wp-block-group comic-hero__grid">
 			<!-- wp:group {"className":"comic-hero__content","layout":{"type":"default"}} -->
@@ -24,11 +26,11 @@
 				<!-- wp:buttons {"className":"comic-hero__actions"} -->
 				<div class="wp-block-buttons comic-hero__actions">
 					<!-- wp:button {"className":"comic-button comic-button--impact"} -->
-					<div class="wp-block-button"><a class="wp-block-button__link wp-element-button comic-button comic-button--impact">Start Reading</a></div>
+					<div class="wp-block-button"><a class="wp-block-button__link wp-element-button comic-button comic-button--impact" href="/?p=11">Start Reading</a></div>
 					<!-- /wp:button -->
 
 					<!-- wp:button {"className":"comic-button comic-button--outline"} -->
-					<div class="wp-block-button"><a class="wp-block-button__link wp-element-button comic-button comic-button--outline">Learn More</a></div>
+					<div class="wp-block-button"><a class="wp-block-button__link wp-element-button comic-button comic-button--outline" href="/?page_id=12">Learn More</a></div>
 					<!-- /wp:button -->
 				</div>
 				<!-- /wp:buttons -->
@@ -44,11 +46,20 @@
 			<!-- /wp:group -->
 		</div>
 		<!-- /wp:group -->
+		</div>
+		<!-- /wp:group -->
 	</section>
 	<!-- /wp:group -->
 
-	<!-- wp:group {"tagName":"section","className":"comic-carousel comic-carousel--hero","layout":{"type":"default"}} -->
-	<section class="wp-block-group comic-carousel comic-carousel--hero">
+	<!-- wp:group {"tagName":"section","className":"comic-carousel comic-carousel--hero comic-section comic-section--soft","layout":{"type":"default"}} -->
+	<section class="wp-block-group comic-carousel comic-carousel--hero comic-section comic-section--soft">
+		<!-- wp:heading {"level":2,"className":"ct-sr-only"} -->
+		<h2 class="wp-block-heading ct-sr-only">Featured Stories</h2>
+		<!-- /wp:heading -->
+
+		<!-- wp:group {"className":"comic-section__content","layout":{"type":"default"}} -->
+		<div class="wp-block-group comic-section__content">
+
 		<!-- wp:html -->
 		<div id="featuredCarousel" class="carousel slide" data-bs-ride="carousel" data-ct-carousel-effects>
 		  <div class="carousel-indicators">
@@ -89,11 +100,15 @@
 		  </button>
 		</div>
 		<!-- /wp:html -->
+		</div>
+		<!-- /wp:group -->
 	</section>
 	<!-- /wp:group -->
 
-	<!-- wp:group {"tagName":"section","className":"comic-carousel comic-carousel--cards","layout":{"type":"constrained"}} -->
-	<section class="wp-block-group comic-carousel comic-carousel--cards">
+	<!-- wp:group {"tagName":"section","className":"comic-carousel comic-carousel--cards comic-section comic-section--secondary","layout":{"type":"default"}} -->
+	<section class="wp-block-group comic-carousel comic-carousel--cards comic-section comic-section--secondary">
+		<!-- wp:group {"className":"comic-section__content comic-section__content--framed","layout":{"type":"default"}} -->
+		<div class="wp-block-group comic-section__content comic-section__content--framed">
 		<!-- wp:group {"className":"card-carousel__header","layout":{"type":"default"}} -->
 		<div class="wp-block-group card-carousel__header">
 			<!-- wp:paragraph {"className":"ct-eyebrow","fontSize":"small"} -->
@@ -181,11 +196,15 @@
 		  </button>
 		</div>
 		<!-- /wp:html -->
+		</div>
+		<!-- /wp:group -->
 	</section>
 	<!-- /wp:group -->
 
-	<!-- wp:group {"tagName":"section","className":"latest-posts-grid","layout":{"type":"constrained"}} -->
-	<section class="wp-block-group latest-posts-grid">
+	<!-- wp:group {"tagName":"section","className":"latest-posts-grid comic-section comic-section--tertiary","layout":{"type":"default"}} -->
+	<section class="wp-block-group latest-posts-grid comic-section comic-section--tertiary">
+		<!-- wp:group {"className":"comic-section__content comic-section__content--framed","layout":{"type":"default"}} -->
+		<div class="wp-block-group comic-section__content comic-section__content--framed">
 		<!-- wp:group {"className":"latest-posts-grid__header","layout":{"type":"default"}} -->
 		<div class="wp-block-group latest-posts-grid__header">
 			<!-- wp:paragraph {"className":"ct-eyebrow","fontSize":"small"} -->
@@ -218,11 +237,17 @@
 			<!-- /wp:query-no-results -->
 		</div>
 		<!-- /wp:query -->
+		</div>
+		<!-- /wp:group -->
 	</section>
 	<!-- /wp:group -->
 
-	<!-- wp:group {"tagName":"section","className":"comic-banner comic-banner--primary comic-banner--split ct-panel ct-panel--shadow","layout":{"type":"constrained"}} -->
-	<section class="wp-block-group comic-banner comic-banner--primary comic-banner--split ct-panel ct-panel--shadow">
+	<!-- wp:group {"tagName":"div","className":"comic-section comic-section--plain","layout":{"type":"default"}} -->
+	<div class="wp-block-group comic-section comic-section--plain">
+		<!-- wp:group {"className":"comic-section__content","layout":{"type":"default"}} -->
+		<div class="wp-block-group comic-section__content">
+		<!-- wp:group {"tagName":"section","className":"comic-banner comic-banner--primary comic-banner--split ct-panel ct-panel--shadow","layout":{"type":"default"}} -->
+		<section class="wp-block-group comic-banner comic-banner--primary comic-banner--split ct-panel ct-panel--shadow">
 		<!-- wp:paragraph {"className":"ct-onomatopoeia"} -->
 		<p class="ct-onomatopoeia">Pow!</p>
 		<!-- /wp:paragraph -->
@@ -240,17 +265,25 @@
 			<!-- wp:buttons {"className":"comic-banner__actions"} -->
 			<div class="wp-block-buttons comic-banner__actions">
 				<!-- wp:button {"className":"comic-button comic-button--outline"} -->
-				<div class="wp-block-button"><a class="wp-block-button__link wp-element-button comic-button comic-button--outline">Read the Story</a></div>
+				<div class="wp-block-button"><a class="wp-block-button__link wp-element-button comic-button comic-button--outline" href="/?p=10">Read the Story</a></div>
 				<!-- /wp:button -->
 			</div>
 			<!-- /wp:buttons -->
 		</div>
 		<!-- /wp:group -->
-	</section>
+		</section>
+		<!-- /wp:group -->
+		</div>
+		<!-- /wp:group -->
+	</div>
 	<!-- /wp:group -->
 
-	<!-- wp:group {"tagName":"section","className":"comic-cta ct-panel ct-panel--shadow","layout":{"type":"constrained"}} -->
-	<section class="wp-block-group comic-cta ct-panel ct-panel--shadow">
+	<!-- wp:group {"tagName":"div","className":"comic-section comic-section--muted","layout":{"type":"default"}} -->
+	<div class="wp-block-group comic-section comic-section--muted">
+		<!-- wp:group {"className":"comic-section__content","layout":{"type":"default"}} -->
+		<div class="wp-block-group comic-section__content">
+		<!-- wp:group {"tagName":"section","className":"comic-cta ct-panel ct-panel--shadow","layout":{"type":"default"}} -->
+		<section class="wp-block-group comic-cta ct-panel ct-panel--shadow">
 		<!-- wp:group {"className":"comic-cta__inner comic-banner--secondary","layout":{"type":"default"}} -->
 		<div class="wp-block-group comic-cta__inner comic-banner--secondary">
 			<!-- wp:heading {"textAlign":"center","level":2} -->
@@ -264,13 +297,17 @@
 			<!-- wp:buttons {"layout":{"type":"flex","justifyContent":"center"},"className":"comic-cta__actions"} -->
 			<div class="wp-block-buttons comic-cta__actions">
 				<!-- wp:button {"className":"comic-button comic-button--impact"} -->
-				<div class="wp-block-button"><a class="wp-block-button__link wp-element-button comic-button comic-button--impact">Get Started Free</a></div>
+				<div class="wp-block-button"><a class="wp-block-button__link wp-element-button comic-button comic-button--impact" href="/?page_id=13">Get Started Free</a></div>
 				<!-- /wp:button -->
 			</div>
 			<!-- /wp:buttons -->
 		</div>
 		<!-- /wp:group -->
 	</section>
+	<!-- /wp:group -->
+		</div>
+		<!-- /wp:group -->
+	</div>
 	<!-- /wp:group -->
 
 </main>
