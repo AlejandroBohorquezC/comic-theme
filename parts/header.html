@@ -4,16 +4,13 @@
 
 <!-- wp:group {"tagName":"div","className":"site-header","layout":{"type":"default"}} -->
 <div class="wp-block-group site-header">
-	<!-- wp:group {"tagName":"div","className":"site-header__bar ct-container","layout":{"type":"constrained"}} -->
+	<!-- wp:group {"tagName":"div","className":"site-header__bar ct-container","layout":{"type":"default"}} -->
 	<div class="wp-block-group site-header__bar ct-container">
 		<!-- wp:site-title {"level":1,"fontSize":"large"} /-->
 
-		<!-- wp:group {"tagName":"div","className":"site-header__actions","layout":{"type":"flex"}} -->
+		<!-- wp:group {"tagName":"div","className":"site-header__actions","layout":{"type":"default"}} -->
 		<div class="wp-block-group site-header__actions">
-			<!-- search toggle is injected via the mobile/desktop toggle buttons -->
-			<!-- wp:html -->
-			<button class="site-header__toggle site-header__search-toggle" type="button" aria-expanded="false" data-ct-search-toggle>Search</button>
-			<!-- /wp:html -->
+			<!-- wp:search {"label":"Search","showLabel":false,"placeholder":"Search the site","buttonText":"Go","buttonPosition":"button-inside","buttonUseIcon":false,"className":"comic-search"} /-->
 
 			<!-- wp:html -->
 			<button class="site-header__toggle site-header__nav-toggle" type="button" data-bs-toggle="offcanvas" data-bs-target="#siteMobileNav" aria-controls="siteMobileNav" aria-label="Open menu">Menu</button>
@@ -23,14 +20,6 @@
 	</div>
 	<!-- /wp:group -->
 
-	<!-- search region -->
-	<!-- wp:group {"tagName":"div","className":"site-header__search","layout":{"type":"default"}} -->
-	<div class="wp-block-group site-header__search" data-ct-search-panel>
-		<!-- wp:search {"label":"Search","showLabel":false,"placeholder":"Search the site","buttonText":"Go","buttonPosition":"button-inside","buttonUseIcon":false,"className":"comic-search"} /-->
-	</div>
-	<!-- /wp:group -->
-
-	<!-- desktop navigation -->
 	<!-- wp:group {"tagName":"div","className":"ct-container","layout":{"type":"default"}} -->
 	<div class="wp-block-group ct-container">
 		<!-- wp:template-part {"slug":"navigation","area":"uncategorized"} /-->

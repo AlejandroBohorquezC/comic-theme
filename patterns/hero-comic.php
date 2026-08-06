@@ -34,11 +34,11 @@ return array(
 			<!-- wp:buttons {"className":"comic-hero__actions"} -->
 			<div class="wp-block-buttons comic-hero__actions">
 				<!-- wp:button {"className":"comic-button comic-button--impact"} -->
-				<div class="wp-block-button"><a class="wp-block-button__link wp-element-button comic-button comic-button--impact">Start Reading</a></div>
+<div class="wp-block-button comic-button comic-button--impact"><a class="wp-block-button__link wp-element-button">Start Reading</a></div>
 				<!-- /wp:button -->
 
 				<!-- wp:button {"className":"comic-button comic-button--outline"} -->
-				<div class="wp-block-button"><a class="wp-block-button__link wp-element-button comic-button comic-button--outline">Learn More</a></div>
+<div class="wp-block-button comic-button comic-button--outline"><a class="wp-block-button__link wp-element-button">Learn More</a></div>
 				<!-- /wp:button -->
 			</div>
 			<!-- /wp:buttons -->
@@ -48,7 +48,7 @@ return array(
 		<!-- wp:group {"className":"comic-hero__visual ct-panel","layout":{"type":"default"}} -->
 		<div class="wp-block-group comic-hero__visual ct-panel">
 			<!-- wp:image {"sizeSlug":"large","className":"comic-hero__image"} -->
-			<figure class="wp-block-image comic-hero__image"><img src="https://placehold.co/1200x900" alt="Featured comic cover art" /></figure>
+			<figure class="wp-block-image comic-hero__image size-large"><img src="https://placehold.co/1200x900" alt="Featured comic cover art" /></figure>
 			<!-- /wp:image -->
 		</div>
 		<!-- /wp:group -->

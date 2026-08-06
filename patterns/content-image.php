@@ -26,7 +26,7 @@ return array(
 			<!-- wp:buttons -->
 			<div class="wp-block-buttons">
 				<!-- wp:button {"className":"comic-button comic-button--tertiary"} -->
-				<div class="wp-block-button"><a class="wp-block-button__link wp-element-button comic-button comic-button--tertiary">See More</a></div>
+<div class="wp-block-button comic-button comic-button--tertiary"><a class="wp-block-button__link wp-element-button">See More</a></div>
 				<!-- /wp:button -->
 			</div>
 			<!-- /wp:buttons -->
@@ -38,7 +38,7 @@ return array(
 			<!-- wp:group {"className":"ct-panel ct-panel--shadow","layout":{"type":"default"}} -->
 			<div class="wp-block-group ct-panel ct-panel--shadow">
 				<!-- wp:image {"sizeSlug":"large","className":"ct-panel__frame"} -->
-				<figure class="wp-block-image ct-panel__frame"><img src="https://placehold.co/800x1000" alt="A closer look at the artwork" /></figure>
+				<figure class="wp-block-image ct-panel__frame size-large"><img src="https://placehold.co/800x1000" alt="A closer look at the artwork" /></figure>
 				<!-- /wp:image -->
 			</div>
 			<!-- /wp:group -->

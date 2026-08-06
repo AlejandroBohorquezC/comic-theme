@@ -121,3 +121,11 @@
     display: block;
   }
 }
+
+// The hamburger only opens the offcanvas menu; it is unnecessary on
+// medium+ screens where the primary navigation is visible.
+.site-header__nav-toggle {
+  @include ct-media('md') {
+    display: none;
+  }
+}

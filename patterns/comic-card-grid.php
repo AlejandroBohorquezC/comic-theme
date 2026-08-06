@@ -32,7 +32,7 @@ return array(
 			<!-- wp:group {"className":"comic-card comic-card--featured","layout":{"type":"default"}} -->
 			<div class="wp-block-group comic-card comic-card--featured">
 				<!-- wp:image {"sizeSlug":"large","className":"comic-card__image comic-card__image--fill"} -->
-				<figure class="wp-block-image comic-card__image comic-card__image--fill"><img src="https://placehold.co/800x450" alt="" /></figure>
+				<figure class="wp-block-image comic-card__image comic-card__image--fill size-large"><img src="https://placehold.co/800x450" alt="" /></figure>
 				<!-- /wp:image -->
 				<!-- wp:heading {"level":3,"className":"comic-card__title"} -->
 				<h3 class="wp-block-heading comic-card__title">The Feature Story</h3>
@@ -43,7 +43,7 @@ return array(
 				<!-- wp:buttons {"className":"comic-card__action"} -->
 				<div class="wp-block-buttons comic-card__action">
 					<!-- wp:button {"className":"comic-button"} -->
-					<div class="wp-block-button"><a class="wp-block-button__link wp-element-button comic-button">Read More</a></div>
+<div class="wp-block-button comic-button"><a class="wp-block-button__link wp-element-button">Read More</a></div>
 					<!-- /wp:button -->
 				</div>
 				<!-- /wp:buttons -->

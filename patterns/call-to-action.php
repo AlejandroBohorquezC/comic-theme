@@ -30,7 +30,7 @@ return array(
 		<!-- wp:buttons {"layout":{"type":"flex","justifyContent":"center"},"className":"comic-cta__actions"} -->
 		<div class="wp-block-buttons comic-cta__actions">
 			<!-- wp:button {"className":"comic-button comic-button--impact"} -->
-			<div class="wp-block-button"><a class="wp-block-button__link wp-element-button comic-button comic-button--impact">Get Started Free</a></div>
+<div class="wp-block-button comic-button comic-button--impact"><a class="wp-block-button__link wp-element-button">Get Started Free</a></div>
 			<!-- /wp:button -->
 		</div>
 		<!-- /wp:buttons -->

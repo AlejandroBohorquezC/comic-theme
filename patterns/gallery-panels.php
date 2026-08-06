@@ -24,7 +24,7 @@ return array(
 			<!-- wp:group {"className":"ct-panel ct-panel--shadow ct-panel--tilt","layout":{"type":"default"}} -->
 			<div class="wp-block-group ct-panel ct-panel--shadow ct-panel--tilt">
 				<!-- wp:image {"sizeSlug":"large","className":"ct-panel__frame"} -->
-				<figure class="wp-block-image ct-panel__frame"><img src="https://placehold.co/800x600" alt="Gallery panel one" /></figure>
+				<figure class="wp-block-image ct-panel__frame size-large"><img src="https://placehold.co/800x600" alt="Gallery panel one" /></figure>
 				<!-- /wp:image -->
 			</div>
 			<!-- /wp:group -->
@@ -36,7 +36,7 @@ return array(
 			<!-- wp:group {"className":"ct-panel ct-panel--shadow ct-panel--tilt","layout":{"type":"default"}} -->
 			<div class="wp-block-group ct-panel ct-panel--shadow ct-panel--tilt">
 				<!-- wp:image {"sizeSlug":"large","className":"ct-panel__frame"} -->
-				<figure class="wp-block-image ct-panel__frame"><img src="https://placehold.co/800x600" alt="Gallery panel two" /></figure>
+				<figure class="wp-block-image ct-panel__frame size-large"><img src="https://placehold.co/800x600" alt="Gallery panel two" /></figure>
 				<!-- /wp:image -->
 			</div>
 			<!-- /wp:group -->
@@ -48,7 +48,7 @@ return array(
 			<!-- wp:group {"className":"ct-panel ct-panel--shadow ct-panel--tilt","layout":{"type":"default"}} -->
 			<div class="wp-block-group ct-panel ct-panel--shadow ct-panel--tilt">
 				<!-- wp:image {"sizeSlug":"large","className":"ct-panel__frame"} -->
-				<figure class="wp-block-image ct-panel__frame"><img src="https://placehold.co/800x600" alt="Gallery panel three" /></figure>
+				<figure class="wp-block-image ct-panel__frame size-large"><img src="https://placehold.co/800x600" alt="Gallery panel three" /></figure>
 				<!-- /wp:image -->
 			</div>
 			<!-- /wp:group -->

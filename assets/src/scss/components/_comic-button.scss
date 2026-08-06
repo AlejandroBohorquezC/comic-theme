@@ -7,7 +7,11 @@
 @import 'abstracts/mixins';
 @import 'abstracts/functions';
 
-.comic-button {
+// The Button block's `className` attribute is rendered by core on the
+// wrapper <div class="wp-block-button …"> (see core/button save), so the
+// comic-button classes live on the wrapper. The visual frame stays on the
+// inner link to match the canonical markup the editor produces.
+.wp-block-button.comic-button .wp-block-button__link {
   position: relative;
   overflow: hidden;
   display: inline-flex;
@@ -86,60 +90,67 @@
     box-shadow: none;
     pointer-events: none;
   }
+}
 
-  // -------------------------------------------------------
-  // Variations
-  // -------------------------------------------------------
-  &--secondary {
-    color: $ct-text-on-secondary;
-    background-color: $ct-color-secondary;
+// -------------------------------------------------------
+// Variations
+// -------------------------------------------------------
+.wp-block-button.comic-button--secondary .wp-block-button__link {
+  color: $ct-text-on-secondary;
+  background-color: $ct-color-secondary;
+}
+
+.wp-block-button.comic-button--tertiary .wp-block-button__link {
+  color: $ct-text-on-tertiary;
+  background-color: $ct-color-tertiary;
+}
+
+// Outline button adapts to its surface: ink text on paper, and a
+// paper chip on colored bands so it stays legible everywhere.
+.wp-block-button.comic-button--outline .wp-block-button__link {
+  color: inherit;
+  background-color: transparent;
+
+  &:hover,
+  &:focus {
+    color: $ct-color-foreground;
+    background-color: $ct-color-inverse;
   }
+}
 
-  &--tertiary {
-    color: $ct-text-on-tertiary;
-    background-color: $ct-color-tertiary;
+.wp-block-button.comic-button--impact .wp-block-button__link {
+  font-size: $ct-font-size-lg;
+  padding: $ct-space-md $ct-space-xl;
+  @include ct-offset-shadow($ct-shadow-offset-lg);
+
+  &:hover {
+    @include ct-offset-shadow($ct-shadow-offset-lg, $ct-color-foreground);
   }
+}
 
-  // Outline button adapts to its surface: ink text on paper, and a
-  // paper chip on colored bands so it stays legible everywhere.
-  &--outline {
-    color: inherit;
-    background-color: transparent;
+.wp-block-button.comic-button--block .wp-block-button__link {
+  display: flex;
+  width: 100%;
+}
 
-    &:hover,
-    &:focus {
-      color: $ct-color-foreground;
-      background-color: $ct-color-inverse;
-    }
-  }
-
-  &--impact {
-    font-size: $ct-font-size-lg;
-    padding: $ct-space-md $ct-space-xl;
-    @include ct-offset-shadow($ct-shadow-offset-lg);
-
-    &:hover {
-      @include ct-offset-shadow($ct-shadow-offset-lg, $ct-color-foreground);
-    }
-  }
-
-  &--block {
-    display: flex;
-    width: 100%;
-  }
+// Gutenberg button wrapper reset: ensure outer <div class="wp-block-button"> never draws
+// a border, background, or shadow, so only the inner link <a> gets the single button frame.
+div.wp-block-button,
+div.wp-block-button.comic-button {
+  border: none !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  padding: 0 !important;
+  overflow: visible;
 }
 
 // Reduced motion: no hover lift / impact puff.
 @include ct-reduced-motion {
-  .comic-button {
+  .wp-block-button.comic-button .wp-block-button__link {
     transition: none;
 
     &:hover {
       transform: none;
-    }
-
-    &::after {
-      display: none;
     }
   }
 }

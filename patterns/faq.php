@@ -32,7 +32,7 @@ return array(
 				<!-- /wp:html -->
 			</h3>
 			<!-- /wp:heading -->
-			<!-- wp:group {"className":"collapse","metadata":{"name":"FAQ 1 Content"},"layout":{"type":"default"}} -->
+			<!-- wp:group {"anchor":"faq-1","className":"collapse","metadata":{"name":"FAQ 1 Content"},"layout":{"type":"default"}} -->
 			<div class="wp-block-group collapse" id="faq-1">
 				<!-- wp:paragraph {"className":"comic-accordion__content"} -->
 				<p class="comic-accordion__content">New issues drop every Friday, with occasional bonus shorts between main releases.</p>
@@ -51,7 +51,7 @@ return array(
 				<!-- /wp:html -->
 			</h3>
 			<!-- /wp:heading -->
-			<!-- wp:group {"className":"collapse","metadata":{"name":"FAQ 2 Content"},"layout":{"type":"default"}} -->
+			<!-- wp:group {"anchor":"faq-2","className":"collapse","metadata":{"name":"FAQ 2 Content"},"layout":{"type":"default"}} -->
 			<div class="wp-block-group collapse" id="faq-2">
 				<!-- wp:paragraph {"className":"comic-accordion__content"} -->
 				<p class="comic-accordion__content">Yes. Subscribers can download issues for offline reading on mobile and tablet.</p>
@@ -70,7 +70,7 @@ return array(
 				<!-- /wp:html -->
 			</h3>
 			<!-- /wp:heading -->
-			<!-- wp:group {"className":"collapse","metadata":{"name":"FAQ 3 Content"},"layout":{"type":"default"}} -->
+			<!-- wp:group {"anchor":"faq-3","className":"collapse","metadata":{"name":"FAQ 3 Content"},"layout":{"type":"default"}} -->
 			<div class="wp-block-group collapse" id="faq-3">
 				<!-- wp:paragraph {"className":"comic-accordion__content"} -->
 				<p class="comic-accordion__content">Cancellation takes one click from your account settings and takes effect at the end of the billing cycle.</p>

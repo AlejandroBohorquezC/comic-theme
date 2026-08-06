@@ -34,7 +34,7 @@ return array(
 		<!-- wp:buttons {"className":"comic-banner__actions"} -->
 		<div class="wp-block-buttons comic-banner__actions">
 			<!-- wp:button {"className":"comic-button comic-button--outline"} -->
-			<div class="wp-block-button"><a class="wp-block-button__link wp-element-button comic-button comic-button--outline">Read the Story</a></div>
+<div class="wp-block-button comic-button comic-button--outline"><a class="wp-block-button__link wp-element-button">Read the Story</a></div>
 			<!-- /wp:button -->
 		</div>
 		<!-- /wp:buttons -->

@@ -20,7 +20,7 @@ return array(
 			<!-- wp:group {"className":"ct-panel ct-panel--shadow","layout":{"type":"default"}} -->
 			<div class="wp-block-group ct-panel ct-panel--shadow">
 				<!-- wp:image {"sizeSlug":"large","className":"comic-about__image"} -->
-				<figure class="wp-block-image comic-about__image"><img src="https://placehold.co/800x800" alt="The studio behind the comics" /></figure>
+				<figure class="wp-block-image comic-about__image size-large"><img src="https://placehold.co/800x800" alt="The studio behind the comics" /></figure>
 				<!-- /wp:image -->
 			</div>
 			<!-- /wp:group -->
@@ -44,7 +44,7 @@ return array(
 			<!-- wp:buttons -->
 			<div class="wp-block-buttons">
 				<!-- wp:button {"className":"comic-button comic-button--secondary"} -->
-				<div class="wp-block-button"><a class="wp-block-button__link wp-element-button comic-button comic-button--secondary">Our Story</a></div>
+<div class="wp-block-button comic-button comic-button--secondary"><a class="wp-block-button__link wp-element-button">Our Story</a></div>
 				<!-- /wp:button -->
 			</div>
 			<!-- /wp:buttons -->

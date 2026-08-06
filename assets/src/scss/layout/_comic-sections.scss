@@ -18,6 +18,7 @@
   position: relative;
   padding-block: $ct-space-3xl;
   overflow: hidden;
+  margin: 0;
 
   // Content always sits above the decorative overlay layers.
   & > * {
@@ -90,6 +91,13 @@
       --wp--preset--gradient--comic-burst,
       radial-gradient(circle at 50% 50%, #FCD116 0%, #E03428 100%)
     );
+
+    // Override the eyebrow's default red so it is legible against the
+    // warm yellow/red burst instead of disappearing into the band.
+    .ct-eyebrow {
+      color: inherit;
+      text-shadow: 0 0.0625rem 0.25rem color-mix(in srgb, $ct-color-background 65%, transparent);
+    }
   }
 
   // -------------------------------------------------------
@@ -140,4 +148,24 @@
     @include ct-panel-outline;
     @include ct-offset-shadow($ct-shadow-offset-lg);
   }
+}
+
+// Neutralize WordPress's default bottom margin on Columns blocks
+// (`:where(.wp-block-columns){margin-bottom:1.75em}`) so sections no
+// longer get an extra gap below their column content.
+.comic-section .wp-block-columns {
+  margin-bottom: 0;
+}
+
+// Prevents the first/last block in a section's content column from
+// adding its top/bottom margin on top of the section padding, which
+// causes the "strange" vertical gaps the sections were showing.
+.comic-section__content > :first-child,
+.comic-section__content--framed > :first-child {
+  margin-top: 0;
+}
+
+.comic-section__content > :last-child,
+.comic-section__content--framed > :last-child {
+  margin-bottom: 0;
 }
